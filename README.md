@@ -7,11 +7,12 @@
 - Anvith Mulpuri
 
 
-- **Title:** Title of your project
-- **Contributors:** Bulleted list of contributors (with optional ORCIDs2).
-- **Summary:** [500-600 words] Description of your project, motivation, research question(s), and
+**Title:** Title of your project
+**Contributors:** Bulleted list of contributors (with optional ORCIDs2).
+**Summary:** [500-600 words] Description of your project, motivation, research question(s), and
 any findings. Ariston
-- **Data profile:** Our project uses three datasets from the City of Chicago Data Portal to investigate whether recorded speeding violations and resident-reported road infrastructure problems are associated with traffic crash frequency and severity. The datasets are Traffic Crashes – Crashes, Speed Camera Violations, and 311 Service Requests. We focus on records from 2019 through 2023 and use location and date as the common fields for comparison. Although the sources describe different activities, together they provide measures of reported crashes, automated speeding enforcement, and public reports of transportation infrastructure problems. The original files are stored in our GitHub repository and maintained as fixed project snapshots so other researchers can work with the same records.
+**Data profile:**
+Our project uses three datasets from the City of Chicago Data Portal to investigate whether recorded speeding violations and resident-reported road infrastructure problems are associated with traffic crash frequency and severity. The datasets are Traffic Crashes – Crashes, Speed Camera Violations, and 311 Service Requests. We focus on records from 2019 through 2023 and use location and date as the common fields for comparison. Although the sources describe different activities, together they provide measures of reported crashes, automated speeding enforcement, and public reports of transportation infrastructure problems. The original files are stored in our GitHub repository and maintained as fixed project snapshots so other researchers can work with the same records.
 
 Traffic Crashes – Crashes
 
@@ -44,18 +45,18 @@ The datasets have different units of observation: a crash record describes an in
 Data Reproducibility and Ethical Considerations
 
 We retained the original CSV snapshots using Git Large File Storage because the datasets are too large for standard GitHub uploads. We also generated SHA-256 checksums, which allow another user to confirm that the downloaded files are identical to our saved inputs. Our integrity-checking script checks all three files, while the download script retrieves current Traffic Crashes and Speed Camera Violations data only. The reproducibility documentation explains the manually filtered 311 file and the steps for obtaining and verifying the project inputs. Updated online datasets may differ from the saved snapshots, so reproducing our original results requires the committed versions. All three sources are publicly distributed through the City of Chicago Data Portal, but public access does not eliminate ethical concerns. Street-level locations can be sensitive, and reporting or enforcement patterns may vary by neighborhood. We therefore emphasize aggregated comparisons and acknowledge that recorded violations, crashes, and resident requests are imperfect measures of underlying conditions. The findings can identify areas worth investigating, but they cannot establish that speeding or reported infrastructure problems caused specific crashes.
-- **Data quality:** [500-1000 words] Summary of the quality assessment. Address all four quality
+**Data quality:** [500-1000 words] Summary of the quality assessment. Address all four quality
 dimensions used in grading: accuracy, completeness, timeliness, and consistency. Sophia
-- **Data cleaning:** [max 1000 words] Summarize the data cleaning operations you performed and
+**Data cleaning:** [max 1000 words] Summarize the data cleaning operations you performed and
 explain how each operation addressed specific data quality issues in your datasets. Sophia
-- **Findings:** [~500 words] Description of any findings including numeric results and at least one
+**Findings:** [~500 words] Description of any findings including numeric results and at least one
 visualization (a visualization is required). Anvith and Ariston
-- **Future work:** [~500-1000 words] Brief discussion of any lessons learned and potential future
+**Future work:** [~500-1000 words] Brief discussion of any lessons learned and potential future
 work. Ariston
-- **Challenges:** [~500 words] Discuss the main challenges you encountered while working on the
+**Challenges:** [~500 words] Discuss the main challenges you encountered while working on the
 project. Brady + any other issues
-- **Reproducing:** Sequence of steps required for someone else to reproduce your results.  Ariston
-- **References:** Formatted citations for any papers, datasets, or software used in your project. Ariston 
+**Reproducing:** Sequence of steps required for someone else to reproduce your results.  Ariston
+**References:** Formatted citations for any papers, datasets, or software used in your project. Ariston 
 
 ## Repository navigation
 
