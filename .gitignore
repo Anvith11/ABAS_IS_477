@@ -1,2 +1,6 @@
 downloads/
 cleaned_data/
+# Python generated files
+__pycache__/
+*.py[cod]
+.DS_Store
