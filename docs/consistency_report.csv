@@ -1,0 +1,13 @@
+Dataset,Quality Check,Records Checked,Flagged Records
+traffic_crashes.csv,Repeated record keys,1113658,0
+traffic_crashes.csv,Missing record keys,1113658,0
+traffic_crashes.csv,Non-uppercase addresses,1113657,0
+traffic_crashes.csv,Extra address whitespace,1113657,1
+speed_camera_violations.csv,Repeated record keys,504848,2
+speed_camera_violations.csv,Missing record keys,504853,5
+speed_camera_violations.csv,Non-uppercase addresses,504853,10324
+speed_camera_violations.csv,Extra address whitespace,504853,0
+service_requests.csv,Repeated record keys,1683568,0
+service_requests.csv,Missing record keys,1683568,0
+service_requests.csv,Non-uppercase addresses,1679198,4169
+service_requests.csv,Extra address whitespace,1679198,4060

@@ -1,0 +1,4 @@
+Dataset,Date Column,Total Records,Earliest Date,Latest Date,Missing Dates,Invalid Dates,Dates After Snapshot
+traffic_crashes.csv,CRASH_DATE,1113658,2013-03-03,2026-11-15,0,0,0
+speed_camera_violations.csv,VIOLATION DATE,504853,2014-07-01,2026-09-24,0,0,0
+service_requests.csv,CREATED_DATE,1683568,2018-07-01,2026-11-15,0,0,0

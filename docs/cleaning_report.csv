@@ -1,0 +1,4 @@
+Dataset,Records Retained,Capitalization Fixed,Whitespace Fixed,Violation Counts Fixed
+traffic_crashes.csv,1113658,0,1,0
+speed_camera_violations.csv,504853,10324,0,38
+service_requests.csv,1683568,4169,4060,0

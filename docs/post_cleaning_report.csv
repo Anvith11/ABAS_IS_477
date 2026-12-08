@@ -1,0 +1,4 @@
+Dataset,Original Records,Cleaned Records,Remaining Capitalization Issues,Remaining Whitespace Issues,Remaining Invalid Violation Counts,Validation Status
+traffic_crashes.csv,1113658,1113658,0,0,0,PASS
+speed_camera_violations.csv,504853,504853,0,0,0,PASS
+service_requests.csv,1683568,1683568,0,0,0,PASS
