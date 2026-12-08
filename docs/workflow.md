@@ -1,6 +1,6 @@
 # Chicago Traffic Safety Project Workflow
 
-The reproducible pipeline uses the three frozen Git LFS snapshots, not optional live downloads. Study period: 2019–2023. The primary candidate is a 500 m grid-month; address-block-month is a comparison. See [integration methodology](integration.md) and [acquisition documentation](DATA_REPRODUCIBILITY.md).
+The reproducible pipeline uses the three frozen Git LFS snapshots, not optional live downloads. Study period: 2019–2023. The selected primary resolution is a 500 m grid-month; address-block-month is a comparison. See [integration methodology](integration.md) and [acquisition documentation](DATA_REPRODUCIBILITY.md).
 
 ```mermaid
 flowchart TD

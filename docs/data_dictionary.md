@@ -1,6 +1,6 @@
 # Integrated dataset dictionary
 
-One row per spatial key and calendar month; both CSVs are full outer joins of independently aggregated sources.
+One row per spatial key and calendar month; all four integrated CSVs are full outer joins of independently aggregated sources.
 
 | Field | Meaning |
 |---|---|

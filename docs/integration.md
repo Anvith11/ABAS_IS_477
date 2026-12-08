@@ -4,7 +4,7 @@ The frozen November 15 inputs are verified using SHA-256 and cleaned by `script/
 
 ## Geographic methods
 
-The address comparison uses direction, normalized street name (common suffixes removed), and the house number rounded down to a multiple of 100. Suffix removal can conflate distinct streets; address blocks are not verified road segments. The primary candidate uses 500 m approximate grid cells, with origin longitude -88, latitude 41.6, and longitude scaling by cos(41.85 degrees). Coordinates must lie within latitude 41.6–42.1 and longitude -88–-87.4; this rectangle is not a city boundary. Grid indices are floors of scaled distances divided by cell size. Grid boundaries can separate nearby events or combine different streets.
+The address comparison uses direction, normalized street name (common suffixes removed), and the house number rounded down to a multiple of 100. Suffix removal can conflate distinct streets; address blocks are not verified road segments. The primary method uses 500 m approximate grid cells, with origin longitude -88, latitude 41.6, and longitude scaling by cos(41.85 degrees). Coordinates must lie within latitude 41.6–42.1 and longitude -88–-87.4; this rectangle is not a city boundary. Grid indices are floors of scaled distances divided by cell size. Grid boundaries can separate nearby events or combine different streets.
 
 ## Filtering and measures
 
