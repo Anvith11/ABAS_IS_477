@@ -1,0 +1,49 @@
+{
+  "crash": {
+    "input_rows": 1113658,
+    "invalid_location": 4298,
+    "retained": 533496,
+    "outside_period": 575864,
+    "unique_keys": 35857
+  },
+  "camera": {
+    "input_rows": 504853,
+    "outside_period": 308981,
+    "retained": 195872,
+    "violations": 9761362,
+    "missing_camera_id_retained": 4,
+    "unique_keys": 4735
+  },
+  "request": {
+    "input_rows": 1683568,
+    "outside_period": 568683,
+    "flagged_duplicate": 293498,
+    "retained": 564225,
+    "other_request_type": 254335,
+    "invalid_location": 2827,
+    "unique_keys": 35668
+  },
+  "grain": "grid-month",
+  "grid_meters": 1000,
+  "union_keys": 37357,
+  "all_three_keys": 4725,
+  "overlap_patterns": {
+    "100": 1683,
+    "101": 29443,
+    "001": 1496,
+    "111": 4725,
+    "011": 4,
+    "110": 6
+  },
+  "retained_request_types": {
+    "Alley Light Out Complaint": 43734,
+    "Street Light Out Complaint": 173020,
+    "Traffic Signal Out Complaint": 87059,
+    "Pothole in Street Complaint": 192606,
+    "Alley Pothole Complaint": 36388,
+    "Street Light Pole Damage Complaint": 21553,
+    "Street Light Pole Door Missing Complaint": 3476,
+    "Street Light On During Day Complaint": 6103,
+    "Pavement Cave-In Inspection Request": 286
+  }
+}
