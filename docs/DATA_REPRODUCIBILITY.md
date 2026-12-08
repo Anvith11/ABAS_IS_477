@@ -1,86 +1,73 @@
 # Chicago data acquisition and reproducibility
 
-## Source datasets
+## Source datasets and acquisition methods
 
-Our IS 477 project uses three CSV datasets obtained from the [City of Chicago Data Portal](https://data.cityofchicago.org/):
+Our IS 477 project uses three datasets from the [City of Chicago Data Portal](https://data.cityofchicago.org/). The **original project inputs are the CSVs in `data/`**, not the current exports produced by the optional download script.
 
-| File in `data/` | Source | Dataset ID | Scope |
+| Frozen file in `data/` | City of Chicago source | Dataset ID | Acquisition method |
 |---|---|---|---|
-| `traffic_crashes.csv` | https://data.cityofchicago.org/d/85ca-t3if | `85ca-t3if` | Chicago traffic crashes |
-| `speed_camera_violations.csv` | https://data.cityofchicago.org/d/hhkd-xvj4 | `hhkd-xvj4` | Speed camera violations |
-| `service_requests.csv` | https://data.cityofchicago.org/d/v6vf-nfxy | `v6vf-nfxy` | Only requests where `owner_department = 'CDOT - Department of Transportation'` |
+| `traffic_crashes.csv` | [Traffic Crashes – Crashes](https://data.cityofchicago.org/d/85ca-t3if) | `85ca-t3if` | Original CSV manually exported; programmatic retrieval of current data supported by `script/download_data.py` |
+| `speed_camera_violations.csv` | [Speed Camera Violations](https://data.cityofchicago.org/d/hhkd-xvj4) | `hhkd-xvj4` | Original CSV manually exported; programmatic retrieval of current data supported by `script/download_data.py` |
+| `service_requests.csv` | [311 Service Requests](https://data.cityofchicago.org/d/v6vf-nfxy) | `v6vf-nfxy` | **Manually downloaded after filtering to CDOT requests; intentionally excluded from the automated download script** |
 
-The project files in `data/` are frozen copies of the original November 15, 2026 exports. The 311 Service Requests dataset was filtered to **CDOT - Department of Transportation** requests, such as potholes, signage issues, and road repairs, rather than using all 311 service requests. The source records include street address information, but the address components are not necessarily separated into distinct columns.
+The original files were downloaded on **November 15, 2026**. The group stores these exact snapshots with Git Large File Storage (Git LFS). Do **not** overwrite them with later exports.
 
-These three original CSV files are versioned with **Git Large File Storage (Git LFS)**. They should not be overwritten by future downloads.
+## Manual acquisition of the 311 Service Requests dataset
 
-## Requirements
+The unfiltered City of Chicago 311 dataset includes many types of service requests unrelated to this project, such as aviation noise, leaf removal, and waste complaints. We filtered the dataset to requests belonging to **CDOT – Department of Transportation**, to focus on transportation-related issues such as potholes, street signs, and road repairs.
 
-- Git and Git LFS
-- Python 3.10 or newer
-- Python packages listed in `requirements.txt`
+The procedure used was:
 
-## Reproduce the original project inputs
+1. Open the City's [311 Service Requests dataset](https://data.cityofchicago.org/d/v6vf-nfxy).
+2. Filter the **`OWNER_DEPARTMENT`** field to **`CDOT - Department of Transportation`**.
+3. Export the filtered result as CSV.
+4. Store the resulting file in this repository at **`data/service_requests.csv`**.
 
-From a terminal, clone the repository and obtain its stored datasets:
+The dataset includes street addresses, although the street number, direction, and name are not necessarily separate fields. **The 311 file is provided directly in the repository** because exporting this very large filtered dataset through an API script was slow and unreliable. As agreed with the instructor, the automated acquisition script does not attempt to download 311 requests. The procedure above documents the manual collection and filter.
+
+A new export from the live City of Chicago website may not match the November snapshot because the underlying dataset changes. For the **exact dataset used for our project**, retrieve the Git LFS version in `data/service_requests.csv` and verify its checksum.
+
+## Reproduce the exact project inputs
+
+Requirements: Git, Git LFS, and Python 3.10 or newer. From a terminal:
 
 ```powershell
 git clone https://github.com/Anvith11/ABAS_IS_477.git
 cd ABAS_IS_477
 git lfs install
 git lfs pull
-```
-
-Verify that the datasets match the original files:
-
-```powershell
 python script/check_integrity.py --verify
 ```
 
-The script should report `OK` for each of these files:
+The integrity script checks **all three original datasets**, including the manually filtered 311 CSV, against SHA-256 fingerprints stored in `checksums.sha256`. It must print `OK` for:
 
 - `data/traffic_crashes.csv`
 - `data/speed_camera_violations.csv`
 - `data/service_requests.csv`
 
-It compares each file's SHA-256 checksum with the values committed in `checksums.sha256`. A successful check means the bytes match the recorded project snapshot. It does not establish that the city's underlying records are error-free.
+**Do not run `--record` when reproducing the project.** That option creates the baseline checksum file and is not needed by reviewers.
 
-**Do not run `--record` when reproducing the original snapshot.** That command creates or replaces the reference checksums and is intended only for the person initially establishing the baseline.
+## Optional: acquire *current* Traffic Crashes and Speed Camera Violations data
 
-## Optional: acquire current data from the City of Chicago
-
-To demonstrate the data acquisition procedure or obtain current records, install the Python dependency and run:
+`script/download_data.py` automatically downloads **only the first two datasets** from the City's export API:
 
 ```powershell
 python -m pip install -r requirements.txt
 python script/download_data.py
 ```
 
-The script fetches the current Traffic Crashes and Speed Camera Violations datasets from the City of Chicago export APIs. For 311 Service Requests, it uses the official API with the filter `owner_department = 'CDOT - Department of Transportation'`, retrieves the matching rows in batches, and saves its progress so an interrupted download can resume. The default page size for 311 is 10,000 rows.
+The script saves new files at `downloads/traffic_crashes_current.csv` and `downloads/speed_camera_violations_current.csv` and writes `downloads/download_manifest.json` with source information, file sizes, and SHA-256 hashes. It keeps existing completed downloads unless called with `--overwrite`. The `downloads/` folder is excluded from Git by `.gitignore`.
 
-The live files go into the **`downloads/`** directory; they do not replace the original files in `data/`. After a complete download, the script writes `downloads/download_manifest.json` containing file source information, sizes, SHA-256 hashes, and retrieval metadata. Running the script again keeps completed files unless `--overwrite` is specified.
+**This optional script does not retrieve 311 Service Requests** and does not overwrite any original `data/` files. It may take time to transfer large current CSVs, and the resulting records will not necessarily match the historical project snapshots.
 
-For a limited test that downloads a single page of CDOT service requests and saves its progress:
+## Repository organization and limitations
 
-```powershell
-python script/download_data.py --test-311
-```
-
-**The full CDOT 311 download is large and may be slow or encounter temporary server errors.** It is not required to recreate the original project inputs, because those files are already stored through Git LFS. The optional API download is for repeating the *acquisition process* or obtaining newer data.
-
-## Reproducibility limitations
-
-- **Exact original input reproduction:** Clone the repository at the relevant Git commit, pull the Git LFS files, and run `python script/check_integrity.py --verify`.
-- **Acquisition procedure reproduction:** Run `python script/download_data.py` to request current data from the same official Chicago sources, including the CDOT filter for 311 requests.
-- **Historical differences:** The city updates its datasets. A new download may contain different records, columns, ordering, or formatting, and is **not expected** to match the SHA-256 checksums of the frozen November 2026 files. Queries performed while the source is changing may also not represent an immutable point-in-time snapshot.
-- **Redistribution:** The source datasets are publicly listed on the City of Chicago Data Portal. Review any applicable data-use terms and privacy considerations before redistributing original data.
-
-## Repository organization
-
-- `data/` — Original project CSV inputs, stored using Git LFS
-- `script/` — Data acquisition, integrity checking, and the group's other scripts
+- `data/` — Original project CSVs, including the manually filtered `service_requests.csv` (stored using Git LFS)
+- `script/` — Automated acquisition for two datasets, SHA-256 integrity checking for all three, and other group scripts
 - `docs/` — Methodology and reproducibility instructions
-- `checksums.sha256` — SHA-256 hashes of the original three CSV inputs
-- `requirements.txt` — Python package dependencies for acquisition
-- `.gitignore` — Excludes newly downloaded files under `downloads/` from Git
-- `downloads/` — Current, regenerable API downloads (not committed)
+- `checksums.sha256` — Recorded SHA-256 fingerprints for the three frozen project CSVs
+- `requirements.txt` — Python dependency for the optional download script
+- `.gitignore` — Prevents accidental commits of new files in `downloads/`
+- `downloads/` — Optional current API exports; not part of the committed historical project inputs
+
+SHA-256 checks verify that the original CSVs are unchanged at the byte level; they do not establish whether the City of Chicago's underlying data is accurate. The source data is updated over time, so the Git LFS files and corresponding repository commit are authoritative for reproducing this project's analysis.
