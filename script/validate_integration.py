@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def validate(root, label, grain):
     p=root/'data'/f'integrated_{label}.csv'
-    r=json.loads((root/'docs'/f'integration_quality_{label}.json').read_text())
+    r=json.loads((root/'reports/integration'/f'integration_quality_{label}.json').read_text())
     keys=set(); patterns=Counter(); totals=Counter(); months=set(); errors=Counter()
     def check(ok, name):
         if not ok: errors[name]+=1
@@ -40,7 +40,8 @@ def validate(root, label, grain):
         check(s['input_rows']==s['retained']+excluded,'row_accounting_'+source)
     check(totals['violations']==r['camera']['violations'],'violation_total'); check(sum(r['retained_request_types'].values())==totals['road_requests'],'request_types')
     result={'dataset':p.name,'status':'FAIL' if errors else 'PASS','errors':dict(errors),'unique_keys':len(keys),'months':sorted(months),'totals':dict(totals),'overlap_patterns':dict(patterns)}
-    (root/'docs'/f'validation_{label}.json').write_text(json.dumps(result,indent=2)+'\n'); print(json.dumps(result,indent=2)); return not errors
+    (root/'reports/validation').mkdir(parents=True,exist_ok=True)
+    (root/'reports/validation'/f'validation_{label}.json').write_text(json.dumps(result,indent=2)+'\n'); print(json.dumps(result,indent=2)); return not errors
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--root',type=Path,default=ROOT); p.add_argument('--label'); p.add_argument('--grain',choices=['grid-month','block-month']); a=p.parse_args()
     pairs=[(a.label,a.grain or 'grid-month')] if a.label else [('block-month','block-month'),('grid-month','grid-month')]

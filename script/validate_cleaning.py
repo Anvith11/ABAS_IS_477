@@ -2,6 +2,8 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+(ROOT / "reports/cleaning").mkdir(parents=True, exist_ok=True)
+(ROOT / "reports/quality").mkdir(parents=True, exist_ok=True)
 
 datasets = {
     "traffic_crashes.csv": "STREET_NAME",
@@ -11,7 +13,7 @@ datasets = {
 
 original_counts = {}
 
-with open(ROOT / "docs" / "completeness_report.csv",
+with open(ROOT / 'reports/quality/completeness_report.csv',
           encoding="utf-8") as file:
     for row in csv.DictReader(file):
         original_counts[row["Dataset"]] = int(row["Total Records"])
@@ -81,7 +83,7 @@ for dataset, address_column in datasets.items():
     print("Invalid violation counts remaining:", invalid_violations)
     print("Validation:", "PASS" if passed else "FAIL")
 
-with open(ROOT / "docs" / "post_cleaning_report.csv",
+with open(ROOT / 'reports/cleaning/post_cleaning_report.csv',
           "w", encoding="utf-8", newline="") as file:
 
     writer = csv.writer(file)
@@ -98,4 +100,4 @@ with open(ROOT / "docs" / "post_cleaning_report.csv",
 
     writer.writerows(results)
 
-print("\nResults saved to docs/post_cleaning_report.csv")
+print("\nResults saved to reports/cleaning/post_cleaning_report.csv")

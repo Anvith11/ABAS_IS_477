@@ -90,7 +90,7 @@ def integrate(root, grain, meters):
             a,b,c=(tables[s].get(k) for s in SOURCES); flags=[int(x is not None) for x in (a,b,c)]; overlap[''.join(map(str,flags))]+=1
             w.writerow([*k,a['rows'] if a else '',a['known'] if a else '',a['injury'] if a and a['known'] else '',a['injury']/a['known'] if a and a['known'] else '',b['rows'] if b else '',b['violations'] if b else '',c['rows'] if c else '',*flags])
     report.update(grain=grain,grid_meters=meters if grain=='grid-month' else None,union_keys=len(keys),all_three_keys=overlap['111'],overlap_patterns=dict(overlap),retained_request_types=dict(types))
-    (root/'docs').mkdir(exist_ok=True); (root/'docs'/f'integration_quality_{grain}.json').write_text(json.dumps(report,indent=2)+'\n'); print(json.dumps(report,indent=2))
+    (root/'reports/integration').mkdir(parents=True,exist_ok=True); (root/'reports/integration'/f'integration_quality_{grain}.json').write_text(json.dumps(report,indent=2)+'\n'); print(json.dumps(report,indent=2))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--root',type=Path,default=ROOT); p.add_argument('--grain',choices=['block-month','grid-month'],default='block-month'); p.add_argument('--meters',type=int,default=500); a=p.parse_args();

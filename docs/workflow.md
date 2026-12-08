@@ -18,7 +18,7 @@ flowchart TD
 | Stage | Script | Output |
 |---|---|---|
 | Integrity | `check_integrity.py --verify` | Verified frozen CSVs |
-| Quality | `data_quality.py` | Four quality reports in docs |
+| Quality | `data_quality.py` | Four quality reports in `reports/quality/` |
 | Cleaning | `data_cleaning.py` | cleaned_data/ and cleaning report |
 | Validation | `validate_cleaning.py`, `inspect_camera_keys.py` | Cleaning and camera key reports |
 | Integration | `data_integration.py` and `--grain grid-month` | Two integrated CSVs and quality JSONs |
@@ -27,3 +27,5 @@ flowchart TD
 | Analysis | Pending team script | Findings and figures |
 
 From repository root, install Git LFS, run `git lfs pull`, then `python -m pip install -r requirements.txt` and `python script/run_all.py`. Add `--sensitivity` for alternative grid sizes. The runner stops on failed stages and currently ends at integration validation; analysis must be connected once its entry point is available. Do not overwrite frozen inputs with live exports. Missing camera observations are not zero violations.
+
+Generated evidence is organized under [reports](../reports/): quality, cleaning, integration, validation and sensitivity.

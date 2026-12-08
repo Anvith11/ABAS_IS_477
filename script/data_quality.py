@@ -2,6 +2,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+(ROOT / "reports/quality").mkdir(parents=True, exist_ok=True)
 
 datasets = [
     "traffic_crashes.csv",
@@ -51,7 +52,7 @@ for dataset in datasets:
         print("Completeness assessment finished.")
 
 
-output_path = ROOT / "docs" / "completeness_report.csv"
+output_path = ROOT / 'reports/quality/completeness_report.csv'
 
 with open(output_path, "w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
@@ -66,7 +67,7 @@ with open(output_path, "w", newline="", encoding="utf-8") as file:
 
     writer.writerows(results)
 
-print("\nResults saved to docs/completeness_report.csv")
+print("\nResults saved to reports/quality/completeness_report.csv")
 
 
 
@@ -132,7 +133,7 @@ for dataset in datasets:
         print(column, "- Invalid values:", invalid[column])
 
 
-output_path = ROOT / "docs" / "accuracy_report.csv"
+output_path = ROOT / 'reports/quality/accuracy_report.csv'
 
 with open(output_path, "w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
@@ -146,7 +147,7 @@ with open(output_path, "w", newline="", encoding="utf-8") as file:
 
     writer.writerows(accuracy_results)
 
-print("\nResults saved to docs/accuracy_report.csv")
+print("\nResults saved to reports/quality/accuracy_report.csv")
 
 
 from datetime import datetime, date
@@ -241,7 +242,7 @@ for dataset in datasets:
     print("Dates after snapshot:", after_snapshot)
 
 
-output_path = ROOT / "docs" / "timeliness_report.csv"
+output_path = ROOT / 'reports/quality/timeliness_report.csv'
 
 with open(output_path, "w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
@@ -259,7 +260,7 @@ with open(output_path, "w", newline="", encoding="utf-8") as file:
 
     writer.writerows(timeliness_results)
 
-print("\nResults saved to docs/timeliness_report.csv")
+print("\nResults saved to reports/quality/timeliness_report.csv")
 
 from collections import Counter
 
@@ -359,7 +360,7 @@ for dataset in datasets:
     del seen
 
 
-output_path = ROOT / "docs" / "consistency_report.csv"
+output_path = ROOT / 'reports/quality/consistency_report.csv'
 
 with open(output_path, "w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
@@ -378,4 +379,4 @@ print("\nInvalid speed camera violation values:")
 for value, count in invalid_violation_values.items():
     print(repr(value), ":", count)
 
-print("\nResults saved to docs/consistency_report.csv")
+print("\nResults saved to reports/quality/consistency_report.csv")

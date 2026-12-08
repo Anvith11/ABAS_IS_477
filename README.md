@@ -27,3 +27,10 @@ work. Ariston
 project. Brady + any other issues
 ● Reproducing: Sequence of steps required for someone else to reproduce your results.  Ariston
 ● References: Formatted citations for any papers, datasets, or software used in your project. Ariston 
+
+## Repository navigation
+
+- [Documentation index](docs/README.md)
+- [Generated reports](reports/)
+- [Pipeline scripts](script/)
+- [Data](data/)

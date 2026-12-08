@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+(ROOT / "reports/cleaning").mkdir(parents=True, exist_ok=True)
 
 output_folder = ROOT / "cleaned_data"
 output_folder.mkdir(exist_ok=True)
@@ -79,7 +80,7 @@ for dataset, address_column in datasets.items():
     print("Violation counts fixed:", violations_fixed)
 
 with open(
-    ROOT / "docs" / "cleaning_report.csv",
+    ROOT / 'reports/cleaning/cleaning_report.csv',
     "w",
     encoding="utf-8",
     newline=""
@@ -99,4 +100,4 @@ with open(
 
 print("\nCleaning completed.")
 print("Cleaned datasets saved in cleaned_data/")
-print("Report saved in docs/cleaning_report.csv")
+print("Report saved in reports/cleaning/cleaning_report.csv")

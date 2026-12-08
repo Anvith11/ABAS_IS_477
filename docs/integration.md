@@ -23,8 +23,18 @@ Dates outside the study period are excluded. 311 records must belong to CDOT, no
 | Camera keys | 6427 | 5847 |
 | Complete / camera keys | 18.06% | 86.47% |
 
-Sources: [block report](integration_quality_block-month.json), [grid report](integration_quality_grid-month.json). The grid offers more complete observations, but larger spatial units mechanically increase overlap. It is the proposed primary grain, not proof of superior spatial accuracy. Grid location retention is 99.20% for eligible crashes, 100% for cameras and 99.50% for eligible requests. The reports reconcile input rows with exclusions and retained records. Independent CSV validation and sensitivity runs are required before claiming their results.
+Sources: [block report](../reports/integration/integration_quality_block-month.json), [grid report](../reports/integration/integration_quality_grid-month.json). The grid offers more complete observations, but larger spatial units mechanically increase overlap. It is the selected primary grain, not proof of superior spatial accuracy. Grid location retention is 99.20% for eligible crashes, 100% for cameras and 99.50% for eligible requests. The reports reconcile input rows with exclusions and retained records. All four independent validation reports passed with no reported errors and all 60 months represented.
 
 ## Validation and interpretation
 
 Run `python script/validate_integration.py` to check unique keys, dates, source flags, count reconciliation and injury denominators. Run `python script/sensitivity_analysis.py` for 250 m and 1000 m comparisons without overwriting the baseline. Compare analytical relationships as well as overlap across resolutions. Complete cases select locations with recorded activity in all sources and are not representative of all Chicago roads. Camera enforcement, reporting behavior and traffic exposure differ by location. No population denominator is available at this grain; counts are not risk rates, and associations do not establish causation.
+
+## Geographic sensitivity results
+
+| Grid size | Union keys | All-three keys | Complete / camera keys |
+|---|---:|---:|---:|
+| 250 m | 351240 | 2797 | 44.08% |
+| 500 m | 127358 | 5056 | 86.47% |
+| 1000 m | 37357 | 4725 | 99.79% |
+
+All grid sizes retained 533496 crashes, 195872 camera records, 9761362 violations and 564225 requests. The 500 m grid maximizes complete keys among tested sizes while avoiding the coarser 1000 m cells. This is a coverage comparison, not proof of geographic accuracy or robust statistical associations. See [sensitivity results](../reports/sensitivity/grid_sensitivity.csv) and [validation reports](../reports/validation/).

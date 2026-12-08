@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+(ROOT / "reports/cleaning").mkdir(parents=True, exist_ok=True)
 
 source = ROOT / "cleaned_data" / "speed_camera_violations.csv"
 
@@ -45,7 +46,7 @@ with open(source, encoding="utf-8", newline="") as file:
             "; ".join(sorted(address_ids[address]))
         ])
 
-output = ROOT / "docs" / "camera_key_issues.csv"
+output = ROOT / 'reports/cleaning/camera_key_issues.csv'
 
 with open(output, "w", encoding="utf-8", newline="") as file:
     writer = csv.writer(file)
@@ -64,4 +65,4 @@ with open(output, "w", encoding="utf-8", newline="") as file:
     writer.writerows(results)
 
 print("Records flagged:", len(results))
-print("Results saved to docs/camera_key_issues.csv")
+print("Results saved to reports/cleaning/camera_key_issues.csv")
