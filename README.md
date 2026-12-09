@@ -66,7 +66,7 @@ Before integrating our three datasets, we conducted a data quality assessment to
 
 ### Completeness
 
-We assessed completeness by calculating the number and percentage of missing values in every column across the three datasets. Blank and whitespace-only values were classified as missing. The full results are available in our [completeness report](docs/completeness_report.csv).
+We assessed completeness by calculating the number and percentage of missing values in every column across the three datasets. Blank and whitespace-only values were classified as missing. The full results are available in our [completeness report](reports/quality/completeness_report.csv).
 
 The Traffic Crashes dataset contained 1,113,658 records and 49 columns. Important fields, including crash record identifiers, crash dates, and posted speed limits, contained no missing values. However, latitude and longitude each had 8,740 missing values (0.78%), which could affect geographic integration. Additionally, 2,391 records (0.21%) were missing total injury counts. Several specialized fields had substantially higher percentages of missing values, including worker presence indicators (99.86%), work zone types (99.60%), and lane counts (82.13%). Some of these fields may not apply to every crash, so missing values do not necessarily indicate reporting errors.
 
@@ -76,7 +76,7 @@ The 311 Service Requests dataset contained 1,683,568 records and 39 columns. All
 
 ### Accuracy
 
-We evaluated accuracy through validity checks on selected numerical and categorical fields. These checks included verifying that geographic coordinates fell within valid latitude and longitude ranges, that numerical counts were nonnegative whole numbers, and that all 311 service requests belonged to the Chicago Department of Transportation (CDOT). Detailed results are available in our [accuracy report](docs/accuracy_report.csv).
+We evaluated accuracy through validity checks on selected numerical and categorical fields. These checks included verifying that geographic coordinates fell within valid latitude and longitude ranges, that numerical counts were nonnegative whole numbers, and that all 311 service requests belonged to the Chicago Department of Transportation (CDOT). Detailed results are available in our [accuracy report](reports/quality/accuracy_report.csv).
 
 All nonmissing geographic coordinates passed the basic range checks across the three datasets. Posted speed limits and nonmissing total injury counts also passed their numerical validity checks.
 
@@ -88,7 +88,7 @@ Although these checks established basic data validity, they could not independen
 
 ### Timeliness
 
-We assessed timeliness by examining the earliest and latest dates in each dataset, identifying missing or unparseable dates, and checking for dates occurring after our original data collection date of November 15, 2026. The results are available in our [timeliness report](docs/timeliness_report.csv).
+We assessed timeliness by examining the earliest and latest dates in each dataset, identifying missing or unparseable dates, and checking for dates occurring after our original data collection date of November 15, 2026. The results are available in our [timeliness report](reports/quality/timeliness_report.csv).
 
 | Dataset | Earliest Date | Latest Date |
 |---|---|---|
@@ -102,11 +102,11 @@ However, the datasets differed in their temporal coverage. The speed camera data
 
 ### Consistency
 
-We assessed consistency by examining record identifiers, address capitalization, and unnecessary whitespace. The results are documented in our [consistency report](docs/consistency_report.csv).
+We assessed consistency by examining record identifiers, address capitalization, and unnecessary whitespace. The results are documented in our [consistency report](reports/quality/consistency_report.csv).
 
 No repeated or missing record identifiers were identified in the Traffic Crashes or 311 Service Requests datasets. However, the Speed Camera Violations dataset contained five missing camera identifiers and two repeated camera-date keys involving four records.
 
-Further investigation through our [camera identifier inspection script](script/inspect_camera_keys.py) and [camera key report](docs/camera_key_issues.csv) showed that the repeated keys contained different violation counts. Therefore, these records could not confidently be classified as identical duplicates. Possible camera identifiers were identified for the five missing values using corresponding addresses, but these matches could not be conclusively verified.
+Further investigation through our [camera identifier inspection script](script/inspect_camera_keys.py) and [camera key report](reports/cleaning/camera_key_issues.csv) showed that the repeated keys contained different violation counts. Therefore, these records could not confidently be classified as identical duplicates. Possible camera identifiers were identified for the five missing values using corresponding addresses, but these matches could not be conclusively verified.
 
 We also identified inconsistent address capitalization in 10,324 speed camera records and 4,169 service requests. Unnecessary address whitespace was identified in one traffic crash record and 4,060 service requests.
 
@@ -114,7 +114,7 @@ We also identified inconsistent address capitalization in 10,324 speed camera re
 
 The assessment demonstrated that the three datasets contain complementary geographic and temporal attributes that make integration feasible. However, differences in address formatting, missing geographic information, temporal coverage, and record identifiers require consideration before integration.
 
-The identified formatting problems informed our [data cleaning script](script/data_cleaning.py). Subsequent [cleaning validation results](docs/post_cleaning_report.csv) confirmed that all targeted capitalization, whitespace, and numerical formatting issues were resolved while preserving all 3,302,079 original records.
+The identified formatting problems informed our [data cleaning script](script/data_cleaning.py). Subsequent [cleaning validation results](reports/cleaning/post_cleaning_report.csv) confirmed that all targeted capitalization, whitespace, and numerical formatting issues were resolved while preserving all 3,302,079 original records.
 
 A post-integration quality assessment is still required to evaluate the accuracy, completeness, timeliness, and consistency of the combined dataset and determine whether the integration was successful.
 
@@ -158,7 +158,7 @@ For example, the Traffic Crashes dataset contained 2,391 missing total injury co
 
 Records with missing geographic coordinates or street addresses were also preserved. Although these records may not be suitable for certain geographic joins, they could remain useful for other analyses.
 
-We conducted an additional investigation of missing camera identifiers and repeated camera-date combinations using our [camera key inspection script](script/inspect_camera_keys.py). The [investigation results](docs/camera_key_issues.csv) identified five missing camera identifiers and two repeated camera-date keys involving four records.
+We conducted an additional investigation of missing camera identifiers and repeated camera-date combinations using our [camera key inspection script](script/inspect_camera_keys.py). The [investigation results](reports/cleaning/camera_key_issues.csv) identified five missing camera identifiers and two repeated camera-date keys involving four records.
 
 Although possible camera identifiers were identified through matching addresses, we did not assign them because the matches could not be independently confirmed. The repeated camera-date records were also retained because their violation counts differed, meaning they could not confidently be classified as identical duplicates.
 
@@ -176,7 +176,7 @@ After completing the cleaning operations, we used a separate [validation script]
 | Records removed | 0 | 0 | 0 |
 | Records retained | 1,113,658 | 504,853 | 1,683,568 |
 
-The complete results are available in our [cleaning report](docs/cleaning_report.csv) and [post-cleaning validation report](docs/post_cleaning_report.csv).
+The complete results are available in our [cleaning report](reports/cleaning/cleaning_report.csv) and [post-cleaning validation report](reports/cleaning/post_cleaning_report.csv).
 
 All three datasets passed the validation checks, with zero remaining targeted capitalization issues, whitespace issues, or invalid violation count formatting. Across the three datasets, all 3,302,079 original records were retained.
 
