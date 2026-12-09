@@ -113,7 +113,6 @@ Integrating the datasets introduced a different set of problems. Each source rec
 
 Finally, we had to consider bias and limits on interpretation. Speed cameras cover only certain roads, residents do not report every infrastructure problem, and some crashes may go unreported. As a result, high counts can reflect monitoring and reporting patterns as well as actual safety concerns. Because we lack consistent population or traffic-exposure measures at the chosen grid level, we cannot treat the final counts as comparable risk rates or claim causation. These challenges reinforced the importance of documenting our decisions and qualifying our findings.
 ## **Reproducing:** 
-## **Reproducing:**
 1. Install [Git](https://git-scm.com/), [Git LFS](https://git-lfs.com/), and Python 3.10 or newer.
 2. Clone the repository and download the data:
    ```bash
