@@ -112,7 +112,26 @@ A related challenge was making data acquisition reproducible without asking the 
 Integrating the datasets introduced a different set of problems. Each source records a different kind of event and stores addresses or coordinates differently. Crash addresses have separate street components, while camera and 311 addresses require additional standardization. Missing coordinates, possible (0,0) locations, duplicates, and inconsistent dates also complicate matching. Our initial plan was to combine records by community area and month, but subsequent work explored address blocks and geographic grid cells. Aggregating each dataset before joining helps prevent duplicate rows from inflating counts, although geographic grouping still affects how patterns appear.
 
 Finally, we had to consider bias and limits on interpretation. Speed cameras cover only certain roads, residents do not report every infrastructure problem, and some crashes may go unreported. As a result, high counts can reflect monitoring and reporting patterns as well as actual safety concerns. Because we lack consistent population or traffic-exposure measures at the chosen grid level, we cannot treat the final counts as comparable risk rates or claim causation. These challenges reinforced the importance of documenting our decisions and qualifying our findings.
-## **Reproducing:** Sequence of steps required for someone else to reproduce your results.  Ariston
+## **Reproducing:** 
+## **Reproducing:**
+1. Install [Git](https://git-scm.com/), [Git LFS](https://git-lfs.com/), and Python 3.10 or newer.
+2. Clone the repository and download the data:
+   ```bash
+   git clone https://github.com/Anvith11/ABAS_IS_477.git
+   cd ABAS_IS_477
+   git lfs install
+   git lfs pull
+   ```
+3. Install the dependencies listed in [requirements.txt](requirements.txt):
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+4. Run the full workflow with [`script/run_all.py`](script/run_all.py):
+   ```bash
+   python script/run_all.py --sensitivity
+   ```
+   This checks the data with SHA-256 checksums, assesses quality, cleans, integrates, validates, runs the grid sensitivity analysis, analyzes the data, and creates the figures. It stops if any step fails.
+5. Results are saved to [`reports/`](reports/), [`data/`](data/), [`results/tables/`](results/tables/), and [`results/figures/`](results/figures/).
 ## **References:** 
 **Datasets**
 - City of Chicago. (2026). *Traffic Crashes – Crashes* [Data set]. Chicago Data Portal. https://data.cityofchicago.org/d/85ca-t3if (snapshot accessed November 15, 2026)
