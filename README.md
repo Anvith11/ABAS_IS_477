@@ -59,8 +59,65 @@ The datasets have different units of observation: a crash record describes an in
 Data Reproducibility and Ethical Considerations
 
 We retained the original CSV snapshots using Git Large File Storage because the datasets are too large for standard GitHub uploads. We also generated SHA-256 checksums, which allow another user to confirm that the downloaded files are identical to our saved inputs. Our integrity-checking script checks all three files, while the download script retrieves current Traffic Crashes and Speed Camera Violations data only. The reproducibility documentation explains the manually filtered 311 file and the steps for obtaining and verifying the project inputs. Updated online datasets may differ from the saved snapshots, so reproducing our original results requires the committed versions. All three sources are publicly distributed through the City of Chicago Data Portal, but public access does not eliminate ethical concerns. Street-level locations can be sensitive, and reporting or enforcement patterns may vary by neighborhood. We therefore emphasize aggregated comparisons and acknowledge that recorded violations, crashes, and resident requests are imperfect measures of underlying conditions. The findings can identify areas worth investigating, but they cannot establish that speeding or reported infrastructure problems caused specific crashes.
-## **Data quality:** [500-1000 words] Summary of the quality assessment. Address all four quality
-dimensions used in grading: accuracy, completeness, timeliness, and consistency. Sophia
+
+## Data quality:
+
+Before integrating our three datasets, we conducted a data quality assessment to identify potential issues that could affect the reliability of our analysis. We evaluated each dataset across four dimensions: accuracy, completeness, timeliness, and consistency. The assessment was performed using Python through our [data quality assessment script](script/data_quality.py), which processes the original CSV files and generates reports documenting the results. Across the three datasets, we assessed a combined total of 3,302,079 records.
+
+### Completeness
+
+We assessed completeness by calculating the number and percentage of missing values in every column across the three datasets. Blank and whitespace-only values were classified as missing. The full results are available in our [completeness report](docs/completeness_report.csv).
+
+The Traffic Crashes dataset contained 1,113,658 records and 49 columns. Important fields, including crash record identifiers, crash dates, and posted speed limits, contained no missing values. However, latitude and longitude each had 8,740 missing values (0.78%), which could affect geographic integration. Additionally, 2,391 records (0.21%) were missing total injury counts. Several specialized fields had substantially higher percentages of missing values, including worker presence indicators (99.86%), work zone types (99.60%), and lane counts (82.13%). Some of these fields may not apply to every crash, so missing values do not necessarily indicate reporting errors.
+
+The Speed Camera Violations dataset contained 504,853 records and nine columns. It was the most complete of the three datasets, with eight columns containing no missing values. Only five records were missing camera identifiers. All records contained addresses, violation dates, violation counts, and geographic coordinates.
+
+The 311 Service Requests dataset contained 1,683,568 records and 39 columns. All records contained service request identifiers, request types, and creation dates. However, 4,370 records (0.26%) were missing street addresses, while latitude and longitude each had 4,899 missing values (0.29%). City and state fields each had 68.96% missing values. Additionally, 45,829 records (2.72%) were missing closure dates, potentially because some service requests remained open.
+
+### Accuracy
+
+We evaluated accuracy through validity checks on selected numerical and categorical fields. These checks included verifying that geographic coordinates fell within valid latitude and longitude ranges, that numerical counts were nonnegative whole numbers, and that all 311 service requests belonged to the Chicago Department of Transportation (CDOT). Detailed results are available in our [accuracy report](docs/accuracy_report.csv).
+
+All nonmissing geographic coordinates passed the basic range checks across the three datasets. Posted speed limits and nonmissing total injury counts also passed their numerical validity checks.
+
+However, 38 speed camera violation counts failed the initial numerical check. Further investigation revealed that these values contained commas as thousands separators, such as `1,114` instead of `1114`. This represented a formatting issue rather than evidence of incorrect violation counts.
+
+All 1,683,568 service requests passed the department classification check, confirming that the dataset was successfully filtered to CDOT-related requests.
+
+Although these checks established basic data validity, they could not independently confirm the real-world accuracy of every reported location, crash, or service request.
+
+### Timeliness
+
+We assessed timeliness by examining the earliest and latest dates in each dataset, identifying missing or unparseable dates, and checking for dates occurring after our original data collection date of November 15, 2026. The results are available in our [timeliness report](docs/timeliness_report.csv).
+
+| Dataset | Earliest Date | Latest Date |
+|---|---|---|
+| Traffic Crashes | March 3, 2013 | November 15, 2026 |
+| Speed Camera Violations | July 1, 2014 | September 24, 2026 |
+| 311 Service Requests | July 1, 2018 | November 15, 2026 |
+
+All three datasets contained valid, populated primary date fields, and no primary dates occurred after the collection date.
+
+However, the datasets differed in their temporal coverage. The speed camera dataset ended 52 days before the collection date. Based on the minimum and maximum dates, the three datasets share a potential overlapping period from July 1, 2018, through September 24, 2026. These differences must be considered during integration to avoid comparing records from incompatible time periods. The overlapping range does not necessarily establish continuous coverage throughout that period.
+
+### Consistency
+
+We assessed consistency by examining record identifiers, address capitalization, and unnecessary whitespace. The results are documented in our [consistency report](docs/consistency_report.csv).
+
+No repeated or missing record identifiers were identified in the Traffic Crashes or 311 Service Requests datasets. However, the Speed Camera Violations dataset contained five missing camera identifiers and two repeated camera-date keys involving four records.
+
+Further investigation through our [camera identifier inspection script](script/inspect_camera_keys.py) and [camera key report](docs/camera_key_issues.csv) showed that the repeated keys contained different violation counts. Therefore, these records could not confidently be classified as identical duplicates. Possible camera identifiers were identified for the five missing values using corresponding addresses, but these matches could not be conclusively verified.
+
+We also identified inconsistent address capitalization in 10,324 speed camera records and 4,169 service requests. Unnecessary address whitespace was identified in one traffic crash record and 4,060 service requests.
+
+### Overall Assessment and Integration Feasibility
+
+The assessment demonstrated that the three datasets contain complementary geographic and temporal attributes that make integration feasible. However, differences in address formatting, missing geographic information, temporal coverage, and record identifiers require consideration before integration.
+
+The identified formatting problems informed our [data cleaning script](script/data_cleaning.py). Subsequent [cleaning validation results](docs/post_cleaning_report.csv) confirmed that all targeted capitalization, whitespace, and numerical formatting issues were resolved while preserving all 3,302,079 original records.
+
+A post-integration quality assessment is still required to evaluate the accuracy, completeness, timeliness, and consistency of the combined dataset and determine whether the integration was successful.
+
 ## **Data cleaning:** [max 1000 words] Summarize the data cleaning operations you performed and
 explain how each operation addressed specific data quality issues in your datasets. Sophia
 ## **Findings:**
