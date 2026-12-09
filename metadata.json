@@ -1,0 +1,116 @@
+{
+    "@context": "https://schema.org/",
+    "@type": "Dataset",
+    "@id": "https://github.com/Anvith11/ABAS_IS_477",
+    "name": "Speed, Streets, and Safety: Integrating Crash, Speed-Camera, and 311 Data to Prioritize Traffic Safety in Chicago (2019–2023)",
+    "description": "An integrated spatial and temporal dataset combining reported traffic crashes, recorded speed-camera violations, and resident-reported road infrastructure problems in Chicago. The primary dataset aggregates observations by approximately 500-meter geographic grid cells and calendar months. Alternative address-block, 250-meter, and 1000-meter integrations support geographic sensitivity analysis.",
+    "url": "https://github.com/Anvith11/ABAS_IS_477",
+    "identifier": "ABAS_IS_477",
+    "creator": [
+      {
+        "@type": "Person",
+        "name": "Anvith Mulpuri"
+      },
+      {
+        "@type": "Person",
+        "name": "Ariston Liu"
+      },
+      {
+        "@type": "Person",
+        "name": "Brady Johnson"
+      },
+      {
+        "@type": "Person",
+        "name": "Sophia Kostov"
+      }
+    ],
+    "keywords": [
+      "Chicago",
+      "traffic safety",
+      "traffic crashes",
+      "speed-camera violations",
+      "311 service requests",
+      "road infrastructure",
+      "spatial integration",
+      "data quality",
+      "geographic sensitivity",
+      "injury severity"
+    ],
+    "temporalCoverage": "2019-01-01/2023-12-31",
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "Chicago, Illinois, United States"
+    },
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "isBasedOn": [
+      {
+        "@type": "Dataset",
+        "name": "Traffic Crashes - Crashes",
+        "identifier": "85ca-t3if",
+        "url": "https://data.cityofchicago.org/d/85ca-t3if",
+        "creator": {
+          "@type": "Organization",
+          "name": "City of Chicago"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "Speed Camera Violations",
+        "identifier": "hhkd-xvj4",
+        "url": "https://data.cityofchicago.org/d/hhkd-xvj4",
+        "creator": {
+          "@type": "Organization",
+          "name": "City of Chicago"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "311 Service Requests",
+        "identifier": "v6vf-nfxy",
+        "url": "https://data.cityofchicago.org/d/v6vf-nfxy",
+        "creator": {
+          "@type": "Organization",
+          "name": "City of Chicago"
+        }
+      }
+    ],
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "name": "Primary 500-meter grid-month dataset",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://github.com/Anvith11/ABAS_IS_477/blob/main/data/integrated_grid-month.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Address-block-month dataset",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://github.com/Anvith11/ABAS_IS_477/blob/main/data/integrated_block-month.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "250-meter grid-month dataset",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://github.com/Anvith11/ABAS_IS_477/blob/main/data/integrated_grid-250m-month.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "1000-meter grid-month dataset",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://github.com/Anvith11/ABAS_IS_477/blob/main/data/integrated_grid-1000m-month.csv"
+      }
+    ],
+    "measurementTechnique": "Independent source aggregation followed by a full outer join using geographic and calendar-month keys.",
+    "variableMeasured": [
+      "Reported crash count",
+      "Crashes with known injury status",
+      "Crashes involving injuries",
+      "Injury proportion",
+      "Camera observation count",
+      "Recorded speeding violations",
+      "Road infrastructure request count"
+    ],
+    "citation": "Mulpuri, A., Liu, A., Johnson, B., and Kostov, S. (2026). Speed, Streets, and Safety. IS 477 Group Semester Project.",
+    "usageInfo": "https://github.com/Anvith11/ABAS_IS_477/blob/main/docs/data_licensing.md"
+  }

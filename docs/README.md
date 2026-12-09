@@ -12,3 +12,5 @@
 - [Integration reports](../reports/integration/)
 - [Validation reports](../reports/validation/)
 - [Sensitivity results](../reports/sensitivity/grid_sensitivity.csv)
+- [Data licensing and ethical use](data_licensing.md)
+- [Machine-readable dataset metadata](../metadata.json)

@@ -30,7 +30,7 @@ A blank source value means that no record from that source was kept for that cel
   2. cell totals (2019–2023)
   3. within-cell monthly deviations (each cell's mean is subtracted first)
 
-  The within-cell version removes stable differences between places, such as road size, traffic volume and camera siting. This is the closest available proxy for an exposure adjustment.
+  The within-cell version reduces the influence of stable differences between locations by centering observations around their respective cell means. It does not provide a direct adjustment for traffic exposure.
 - **Mann–Whitney U tests** compare cells with and without cameras. This is descriptive: cameras are placed in Children's Safety Zones, not at random.
 - **Severity by quartile**: pooled injury share within quartiles of 311 requests (all cells) and of violations per camera month (camera cells).
 
@@ -60,6 +60,19 @@ Raw counts mostly reflect traffic volume, and downtown dominates them. A second 
 
 The same measures are recalculated for 250 m, 500 m and 1000 m grids and for address blocks. All three grids share the same origin and 1000 = 2 × 500 = 4 × 250, so cells nest exactly. Agreement between priority maps is the share of land area flagged at both resolutions, with each resolution flagging the same area (the top 10% of 500 m cells).
 
-## Interpretation limits
+```markdown
+## Interpretation Limits
 
-Counts are not adjusted for traffic volume or population. Camera locations, reporting behavior and the March 2021 change in the ticketing threshold all affect what is recorded. All results are associations, not causes.
+Counts are not adjusted for traffic volume or population. Camera locations, reporting behavior, and the March 2021 change in the ticketing threshold all affect what is recorded.
+
+Within-cell monthly deviations reduce the influence of stable differences between locations but do not control for changing traffic exposure, seasonal patterns, enforcement changes, or other time-varying factors.
+
+Correlation analyses use available observations and may be affected by spatial and temporal dependence. Consequently, conventional statistical significance values should be interpreted cautiously.
+
+Injury proportions measure the share of reported crashes involving injuries among crashes with known injury status. They are not population-adjusted or traffic-exposure-adjusted injury risk estimates.
+
+The severity hotspot analysis uses a minimum sample threshold, shrinkage, and false discovery rate correction to identify locations with elevated observed injury proportions. These locations should be considered candidates for further investigation rather than definitive intervention sites.
+
+Priority scores depend on the selected weighting scheme, geographic resolution, and observed source coverage. Sensitivity comparisons help characterize this uncertainty but do not establish a uniquely correct ranking.
+
+All results describe associations rather than causal relationships.

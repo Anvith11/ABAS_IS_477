@@ -88,7 +88,7 @@ The `downloads/` directory is excluded from Git through `.gitignore`.
 
 Current exports are not required to reproduce the project's original results.
 
-## Reproducing Data Processing and Integration
+## Reproducing Data Processing, Integration, and Analysis
 
 After retrieving and verifying the original datasets, the project's processing pipeline can be executed using [run_all.py](../script/run_all.py).
 
@@ -105,6 +105,10 @@ The automated workflow performs the following stages:
 5. Integrate the datasets using address-block and monthly keys.
 6. Integrate the datasets using 500-meter geographic grid and monthly keys.
 7. Independently validate the integrated datasets.
+8. Optionally regenerate the 250-meter and 1,000-meter integrated datasets and their validation reports.
+9. Perform statistical analysis of the primary integrated dataset.
+10. Compare analytical findings across geographic resolutions.
+11. Generate research visualizations and numerical result tables.
 
 To additionally reproduce the geographic sensitivity analysis using 250-meter and 1,000-meter grid resolutions, execute:
 
@@ -114,7 +118,12 @@ python script/run_all.py --sensitivity
 
 The cleaned datasets are generated locally in `cleaned_data/`. This directory is excluded from Git because its contents can be regenerated from the original datasets.
 
-The automated workflow currently reproduces the processing pipeline through integration, validation, and optional geographic sensitivity analysis.
+The automated workflow reproduces the project from frozen input verification through data quality assessment, cleaning, integration, validation, statistical analysis, and visualization.
+
+For complete reproduction, including regeneration of alternative geographic resolutions, execute:
+
+```bash
+python script/run_all.py --sensitivity
 
 Additional workflow details are available in [workflow.md](workflow.md).
 

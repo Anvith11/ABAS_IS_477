@@ -2,11 +2,16 @@
 ## IS 477 Group Semester Project
 
 ## **Title:** Speed, Streets, and Safety: Integrating Crash, Speed-Camera, and 311 Data to Prioritize Traffic Safety in Chicago (2019–2023)
-## **Contributors:**
-- Brady Johnson
-- Ariston Liu
-- Sophia Kostov
-- Anvith Mulpuri
+## Team Contributions
+
+| Contributor | Primary Contributions |
+|---|---|
+| Brady Johnson | Dataset acquisition, source research, data profiling, Git LFS storage, SHA-256 integrity verification, acquisition documentation, and project challenges. |
+| Sophia Kostov | Data quality assessment, completeness and accuracy checks, data cleaning, post-cleaning validation, and documentation of identified quality issues. |
+| Ariston Liu | Research direction, statistical analysis, geographic prioritization, analytical sensitivity comparisons, research visualizations, findings, future work, and references. |
+| Anvith Mulpuri | Project workflow and timeline, spatial and temporal integration, geographic sensitivity analysis, post-integration quality assessment, integrated data dictionary, repository organization, automated workflow development, and reproducibility documentation. |
+
+All contributors participated in project planning, methodological decisions, interpretation of results, and preparation of the final submission.
 ## **Summary:**
 Traffic crashes are a major safety problem in Chicago. From 2019 to 2023, the city recorded about 16,000 crashes with injuries each year. The City has limited money for safety projects like speed cameras, traffic calming, and road repairs, so it needs to know where to focus. Our project looks at whether two kinds of data the City already collects, speed camera violations and 311 reports of road problems, can help explain where crashes happen and how serious they are.
 
@@ -116,7 +121,21 @@ The assessment demonstrated that the three datasets contain complementary geogra
 
 The identified formatting problems informed our [data cleaning script](script/data_cleaning.py). Subsequent [cleaning validation results](reports/cleaning/post_cleaning_report.csv) confirmed that all targeted capitalization, whitespace, and numerical formatting issues were resolved while preserving all 3,302,079 original records.
 
-A post-integration quality assessment is still required to evaluate the accuracy, completeness, timeliness, and consistency of the combined dataset and determine whether the integration was successful.
+### Post-Integration Quality Assessment
+
+Following data integration, we conducted an independent quality assessment of all four integrated datasets using our [integration validation script](script/validate_integration.py). The assessment evaluated the same four quality dimensions applied to the original datasets.
+
+**Accuracy:** We reconciled retained record counts and aggregated measures against the integration reports. The primary 500-meter dataset contains 533,496 crashes, 195,872 camera observation records representing 9,761,362 speeding violations, and 564,225 road infrastructure requests. Injury proportions were validated using crashes with known injury status as the denominator. These checks establish computational accuracy and consistency, but do not independently verify the real-world accuracy of reported coordinates.
+
+**Completeness:** The primary dataset contains 127,358 unique grid-month observations, including 5,056 observations with records from all three sources. Approximately 86.47% of grid-month observations containing camera records also contain crash and infrastructure request records. Missing source observations were preserved rather than replaced with zeros, particularly because missing camera observations do not establish the absence of speeding.
+
+**Timeliness:** All four integrated datasets contain observations from all 60 calendar months between January 2019 and December 2023. Records outside the study period were excluded to establish a consistent temporal scope.
+
+**Consistency:** Each source was aggregated independently before performing a full outer join using shared geographic and monthly keys. Validation confirmed unique integration keys, consistent source-presence indicators, reconciled record counts, and valid injury proportions. All four integrated datasets passed the implemented validation checks with no reported errors.
+
+We also evaluated geographic sensitivity using 250-meter, 500-meter, and 1,000-meter grid cells, alongside address-block integration. The 500-meter grid produced the largest number of observations containing all three sources among the tested grid resolutions while maintaining finer spatial detail than the 1,000-meter alternative.
+
+Detailed methods and results are available in our [integration documentation](docs/integration.md), [integration quality reports](reports/integration/), [post-integration validation reports](reports/validation/), and [geographic sensitivity results](reports/sensitivity/grid_sensitivity.csv).
 
 ## Data cleaning:
 
@@ -274,3 +293,8 @@ Finally, we had to consider bias and limits on interpretation. Speed cameras cov
 - [Generated reports](reports/)
 - [Pipeline scripts](script/)
 - [Data](data/)
+- [Analysis results](results/tables/)
+- [Research visualizations](results/figures/)
+- [Dataset metadata](metadata.json)
+- [Data licensing and ethical use](docs/data_licensing.md)
+- [Software license](LICENSE)
