@@ -112,5 +112,8 @@
       "Road infrastructure request count"
     ],
     "citation": "Mulpuri, A., Liu, A., Johnson, B., and Kostov, S. (2026). Speed, Streets, and Safety. IS 477 Group Semester Project.",
-    "usageInfo": "https://github.com/Anvith11/ABAS_IS_477/blob/main/docs/data_licensing.md"
+    "usageInfo": "https://github.com/Anvith11/ABAS_IS_477/blob/main/docs/data_licensing.md",
+    "license": "https://github.com/Anvith11/ABAS_IS_477/blob/main/docs/data_licensing.md",
+    "version": "1.0",
+    "datePublished": "2026-12-09"
   }

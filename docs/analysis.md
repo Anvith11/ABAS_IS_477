@@ -16,7 +16,7 @@ The primary unit is a 500 m grid cell by calendar month (2019–2023), chosen du
 
 ## Missing data
 
-A blank source value means that no record from that source was kept for that cell and month. It is never filled with zero.
+A blank source value means that no record from that source was retained for the corresponding cell and month. Missing values remain unfilled in the integrated datasets and correlation analyses. The composite priority ranking separately assigns zero score contributions to unavailable crash or road-request percentile ranks as a scoring convention. Missing camera observations are never interpreted as zero speeding.
 
 - **Speed-camera measures** are analyzed only where `camera_observed == 1`. Cell-level speeding is *violations per observed camera month*, so months without a camera are left out of the denominator rather than counted as zero.
 - **Crash and 311 relationships** use pairwise-complete rows: both measures must be observed.
@@ -52,15 +52,20 @@ The flags suggest a focus for each cell:
 
 Weight sensitivity is reported in [`priority_weight_sensitivity.csv`](../results/tables/priority_weight_sensitivity.csv).
 
-## Severity hotspots
+## Severity Hotspots
 
-Raw counts mostly reflect traffic volume, and downtown dominates them. A second ranking looks at the *likelihood that a crash causes injury*, which does not depend on volume. It includes cells with at least 100 crashes of known injury status. Each cell's injury share is shrunk toward the citywide share with a prior weight of 100 crashes (empirical Bayes), so a few chance injuries cannot push a small cell to the top. A one-sided binomial test against the citywide share flags significant excess, with Benjamini–Hochberg false discovery rate (FDR) correction.
+The raw number of crashes can be impacted by the amount of traffic and the downtown areas seem to dominate the composite ranking. The second ranking looks at what percent of the crashes have an injury when there is information on injury.
+
+This analysis uses cells that have at least 100 crashes of known injury status and shrinks each cell’s % towards the average % using a prior of 100 crashes to lessen the effect of small numbers.
+
+A one tailed binomial test is done vs. the average percentage and the Benjamini-Hochberg False Discovery Rate is used to correct for the multiple comparisons.
+
+These results should be seen as a screen – they do not provide an estimate of the injury risk adjusted for exposure and they do not consider the spatial correlation between adjacent cells.
 
 ## Resolution comparison
 
 The same measures are recalculated for 250 m, 500 m and 1000 m grids and for address blocks. All three grids share the same origin and 1000 = 2 × 500 = 4 × 250, so cells nest exactly. Agreement between priority maps is the share of land area flagged at both resolutions, with each resolution flagging the same area (the top 10% of 500 m cells).
 
-```markdown
 ## Interpretation Limits
 
 Counts are not adjusted for traffic volume or population. Camera locations, reporting behavior, and the March 2021 change in the ticketing threshold all affect what is recorded.

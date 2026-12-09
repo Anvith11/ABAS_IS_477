@@ -13,22 +13,23 @@
 
 All contributors participated in project planning, methodological decisions, interpretation of results, and preparation of the final submission.
 ## **Summary:**
-Traffic crashes are a major safety problem in Chicago. From 2019 to 2023, the city recorded about 16,000 crashes with injuries each year. The City has limited money for safety projects like speed cameras, traffic calming, and road repairs, so it needs to know where to focus. Our project looks at whether two kinds of data the City already collects, speed camera violations and 311 reports of road problems, can help explain where crashes happen and how serious they are.
+
+Traffic crashes are a major public safety concern in Chicago. From 2019 to 2023, the city recorded approximately 16,000 crashes involving injuries annually within our primary analytical dataset. Because the City has limited resources for infrastructure repairs, traffic calming, and enforcement, identifying locations that warrant further safety assessment is important. Our project investigates whether recorded speed-camera violations and resident-reported road infrastructure problems are associated with the frequency and severity of reported traffic crashes.
 
 Our research question is: **Across Chicago from 2019 to 2023, how are speeding violations and resident-reported road problems related to how often crashes happen and how severe they are, and which areas should the City prioritize for traffic safety improvements?**
 
-We used three datasets from the City of Chicago Data Portal: [Traffic Crashes – Crashes](data/traffic_crashes.csv), [Speed Camera Violations](data/speed_camera_violations.csv), and [311 Service Requests](data/service_requests.csv) filtered to the Department of Transportation. Each dataset records a different kind of event, so we cleaned and summarized each one separately before combining them. We matched the datasets by location and month. To define location, we tested address blocks and grid cells of 250, 500, and 1000 meters. We chose the 500-meter grid because it had the best balance between detail and overlap across the three datasets.
+We used three datasets from the City of Chicago Data Portal: [Traffic Crashes – Crashes](data/traffic_crashes.csv), [Speed Camera Violations](data/speed_camera_violations.csv), and [311 Service Requests](data/service_requests.csv), filtered to the Department of Transportation. Because each dataset represents a different type of event, we cleaned and aggregated each source independently before integrating them by geographic location and calendar month. We evaluated address-block integration and geographic grids of approximately 250, 500, and 1,000 meters. The 500-meter grid was selected because it provided the largest number of observations containing all three sources among the tested grid resolutions while maintaining finer spatial detail than the 1,000-meter alternative.
 
-The final [integrated dataset](data/integrated_grid-month.csv) covers 2,409 grid cells over 60 months. It includes 533,496 crashes, 9,761,362 speed camera violations, and 564,225 road problem reports. When a dataset had no record for a cell and month, we left the value blank instead of entering zero. This was especially important for speed cameras, which only exist in 123 of the 2,409 cells. A cell without a camera has unknown speeding, not zero speeding.
+The primary [integrated dataset](data/integrated_grid-month.csv) contains 127,358 observed grid-month combinations across 2,409 geographic cells and 60 calendar months. It includes 533,496 reported crashes, 9,761,362 recorded speeding violations, and 564,225 road infrastructure requests. Missing source observations were preserved rather than automatically replaced with zeros. This distinction is particularly important for speed-camera data, which contains observations in only 123 geographic cells. An area without recorded camera observations cannot be assumed to have no speeding activity.
 
-We found four main results:
+Our analysis produced four principal findings:
 
-1. Areas with more 311 road reports also have more crashes (Spearman ρ = 0.67). However, this is mostly because both happen more in busy areas. When we looked at the same cell from month to month, the relationship almost disappeared (ρ = 0.03). Road reports also did not predict whether crashes caused injuries.
-2. Speeding violations were not related to the number of crashes near cameras (ρ = −0.04). Cells with the most violations had a slightly higher share of injury crashes (16.4% compared with 13.8%), but this difference was not statistically significant.
-3. The areas we would prioritize depend on what we measure. Ranking by crash counts mostly points to downtown, where traffic is heaviest (22 of the top 25 cells). Ranking by the share of crashes that cause injuries points to 157 cells with significantly higher injury rates, mostly on the South and West Sides. Most of these areas have no speed cameras.
-4. Our results depend on how we define location. The relationship between road reports and crashes ranged from 0.40 to 0.78 depending on the grid size, and the relationship between speeding and crashes changed direction.
+1. Areas with more 311 road infrastructure requests generally recorded more crashes (Spearman ρ = 0.67). However, the association was substantially weaker when examining monthly deviations within the same geographic cells (ρ = 0.03). Shared differences in traffic exposure and other location characteristics may help explain this pattern.
+2. Recorded violations per observed camera month showed little association with total crash frequency across camera-observed cells (ρ = −0.04). The relationship with injury proportions was weak and did not reach conventional statistical significance (ρ = 0.166, p = 0.067).
+3. Geographic priorities depended on the outcome being measured. The composite priority ranking identified 22 of its top 25 cells within the defined downtown region, while the injury-severity analysis identified 157 cells with elevated injury proportions under the implemented statistical screening procedure, many on the South and West Sides.
+4. Statistical relationships were sensitive to geographic resolution. The association between road infrastructure requests and crashes ranged from approximately 0.40 to 0.78 across the tested spatial definitions, while the association between recorded speeding violations and crashes changed direction.
 
-Overall, crash counts mainly show where traffic is heavy, while injury rates show where crashes are most dangerous. We recommend the City use both. Our results show associations, not causes, and they are not adjusted for traffic volume or population.
+Overall, the findings demonstrate the importance of considering both crash frequency and injury proportions when identifying locations for further safety assessment. Geographic sensitivity analysis also highlights how methodological decisions influence research conclusions. Because the datasets lack consistent traffic-exposure measures and are affected by reporting and enforcement coverage, our findings describe observed associations rather than causal relationships or definitive estimates of traffic safety risk.
   
 ## **Data profile:**
 Our project uses three datasets from the City of Chicago Data Portal to investigate whether recorded speeding violations and resident-reported road infrastructure problems are associated with traffic crash frequency and severity. The datasets are Traffic Crashes – Crashes, Speed Camera Violations, and 311 Service Requests. We focus on records from 2019 through 2023 and use location and date as the common fields for comparison. Although the sources describe different activities, together they provide measures of reported crashes, automated speeding enforcement, and public reports of transportation infrastructure problems. The original files are stored in our GitHub repository and maintained as fixed project snapshots so other researchers can work with the same records.
@@ -55,7 +56,7 @@ Source: City of Chicago Data Portal
 
 Repository: data/service_requests.csv
 
-The 311 Service Requests dataset provides information about concerns reported to the City of Chicago, including request dates, request types, responsible departments, street addresses, and geographic information. The original source contained approximately 14 million requests across many unrelated service categories, from aviation noise complaints to waste and leaf removal. To keep the data relevant to our research, we manually filtered the City of Chicago portal to requests assigned to CDOT – Department of Transportation and exported that subset as a CSV. It includes transportation-related concerns such as potholes, road repairs, and sign repairs. We stored that original filtered file at data/service_requests.csv rather than requiring someone else to repeat a very large download. During profiling, we found that street address information was available but was not separated into consistent number, direction, and street-name fields. Dates and locations also required standardization before matching requests with crashes and camera observations. Some requests may have missing coordinates or be marked as duplicates; additionally, not every CDOT request necessarily represents a road defect relevant to traffic crashes. These issues motivate further checks and request-type filtering during cleaning. Just as importantly, 311 data reflects residents' willingness and ability to report problems, not an independent inspection of every street. Higher request totals may indicate infrastructure concerns, higher reporting activity, or both.
+The 311 Service Requests dataset provides information about concerns reported to the City of Chicago, including request dates, request types, responsible departments, street addresses, and geographic information. The original source contained approximately 14 million requests across many unrelated service categories, from aviation noise complaints to waste and leaf removal. To keep the data relevant to our research, we manually filtered the City of Chicago portal to requests assigned to CDOT – Department of Transportation and exported that subset as a CSV. It includes transportation-related concerns such as potholes, road repairs, and sign repairs. We stored that original filtered file at data/service_requests.csv rather than requiring someone else to repeat a very large download. During profiling, we found that the dataset contains both a complete street address field and separate street number, direction, name, and type fields. However, missing address components and formatting differences required consideration when matching records across datasets. Dates and locations also required standardization before matching requests with crashes and camera observations. Some requests may have missing coordinates or be marked as duplicates; additionally, not every CDOT request necessarily represents a road defect relevant to traffic crashes. These issues motivate further checks and request-type filtering during cleaning. Just as importantly, 311 data reflects residents' willingness and ability to report problems, not an independent inspection of every street. Higher request totals may indicate infrastructure concerns, higher reporting activity, or both.
 
 Data Integration and Characteristics
 
@@ -67,33 +68,39 @@ We retained the original CSV snapshots using Git Large File Storage because the 
 
 ## Data quality:
 
-Before integrating our three datasets, we conducted a data quality assessment to identify potential issues that could affect the reliability of our analysis. We evaluated each dataset across four dimensions: accuracy, completeness, timeliness, and consistency. The assessment was performed using Python through our [data quality assessment script](script/data_quality.py), which processes the original CSV files and generates reports documenting the results. Across the three datasets, we assessed a combined total of 3,302,079 records.
+We assessed the three original datasets across four quality dimensions: accuracy, completeness, timeliness, and consistency. Our [data quality assessment script](script/data_quality.py) examined 3,302,079 records and generated reports documenting potential issues affecting integration and analysis.
 
 ### Completeness
 
-We assessed completeness by calculating the number and percentage of missing values in every column across the three datasets. Blank and whitespace-only values were classified as missing. The full results are available in our [completeness report](reports/quality/completeness_report.csv).
+We calculated missing-value counts and percentages for every column, treating blank and whitespace-only values as missing. Detailed results are available in the [completeness report](reports/quality/completeness_report.csv).
 
-The Traffic Crashes dataset contained 1,113,658 records and 49 columns. Important fields, including crash record identifiers, crash dates, and posted speed limits, contained no missing values. However, latitude and longitude each had 8,740 missing values (0.78%), which could affect geographic integration. Additionally, 2,391 records (0.21%) were missing total injury counts. Several specialized fields had substantially higher percentages of missing values, including worker presence indicators (99.86%), work zone types (99.60%), and lane counts (82.13%). Some of these fields may not apply to every crash, so missing values do not necessarily indicate reporting errors.
+| Dataset | Records | Columns |
+|---|---:|---:|
+| Traffic Crashes | 1,113,658 | 49 |
+| Speed Camera Violations | 504,853 | 9 |
+| 311 Service Requests | 1,683,568 | 39 |
 
-The Speed Camera Violations dataset contained 504,853 records and nine columns. It was the most complete of the three datasets, with eight columns containing no missing values. Only five records were missing camera identifiers. All records contained addresses, violation dates, violation counts, and geographic coordinates.
+Traffic Crashes contained complete crash identifiers, crash dates, and posted speed limits. However, latitude and longitude each had 8,740 missing values (0.78%), while 2,391 records (0.21%) lacked total injury counts. Specialized fields such as worker presence, work zone type, and lane count had substantially higher missingness, although some fields may not apply to every crash.
 
-The 311 Service Requests dataset contained 1,683,568 records and 39 columns. All records contained service request identifiers, request types, and creation dates. However, 4,370 records (0.26%) were missing street addresses, while latitude and longitude each had 4,899 missing values (0.29%). City and state fields each had 68.96% missing values. Additionally, 45,829 records (2.72%) were missing closure dates, potentially because some service requests remained open.
+Speed Camera Violations was the most complete dataset. Only five records lacked camera identifiers, while all records contained addresses, violation dates, violation counts, and geographic coordinates.
+
+All 311 records contained request identifiers, request types, and creation dates. Street addresses were missing in 4,370 records (0.26%), and latitude and longitude were each missing in 4,899 records (0.29%). City and state fields each had 68.96% missingness. Closure dates were missing in 45,829 records (2.72%), potentially reflecting requests that remained open.
 
 ### Accuracy
 
-We evaluated accuracy through validity checks on selected numerical and categorical fields. These checks included verifying that geographic coordinates fell within valid latitude and longitude ranges, that numerical counts were nonnegative whole numbers, and that all 311 service requests belonged to the Chicago Department of Transportation (CDOT). Detailed results are available in our [accuracy report](reports/quality/accuracy_report.csv).
+Our [accuracy assessment](reports/quality/accuracy_report.csv) examined geographic coordinate ranges, nonnegative integer counts, posted speed limits, and department classifications.
 
-All nonmissing geographic coordinates passed the basic range checks across the three datasets. Posted speed limits and nonmissing total injury counts also passed their numerical validity checks.
+All nonmissing geographic coordinates passed basic latitude and longitude range checks. Posted speed limits and nonmissing injury counts also passed their numerical validity checks.
 
-However, 38 speed camera violation counts failed the initial numerical check. Further investigation revealed that these values contained commas as thousands separators, such as `1,114` instead of `1114`. This represented a formatting issue rather than evidence of incorrect violation counts.
+However, 38 speed-camera violation counts initially failed numerical validation because they contained thousands separators, such as `1,114`. These represented formatting issues rather than confirmed inaccuracies in the underlying counts.
 
-All 1,683,568 service requests passed the department classification check, confirming that the dataset was successfully filtered to CDOT-related requests.
+All 1,683,568 service requests passed the CDOT department classification check, confirming that the manually filtered dataset contained the intended department records.
 
-Although these checks established basic data validity, they could not independently confirm the real-world accuracy of every reported location, crash, or service request.
+These checks establish basic validity but cannot independently verify the real-world accuracy of reported events or geographic coordinates.
 
 ### Timeliness
 
-We assessed timeliness by examining the earliest and latest dates in each dataset, identifying missing or unparseable dates, and checking for dates occurring after our original data collection date of November 15, 2026. The results are available in our [timeliness report](reports/quality/timeliness_report.csv).
+We examined date ranges, missing or unparseable dates, and dates occurring after the November 15, 2026 acquisition date. Results are documented in the [timeliness report](reports/quality/timeliness_report.csv).
 
 | Dataset | Earliest Date | Latest Date |
 |---|---|---|
@@ -101,41 +108,35 @@ We assessed timeliness by examining the earliest and latest dates in each datase
 | Speed Camera Violations | July 1, 2014 | September 24, 2026 |
 | 311 Service Requests | July 1, 2018 | November 15, 2026 |
 
-All three datasets contained valid, populated primary date fields, and no primary dates occurred after the collection date.
-
-However, the datasets differed in their temporal coverage. The speed camera dataset ended 52 days before the collection date. Based on the minimum and maximum dates, the three datasets share a potential overlapping period from July 1, 2018, through September 24, 2026. These differences must be considered during integration to avoid comparing records from incompatible time periods. The overlapping range does not necessarily establish continuous coverage throughout that period.
+All primary date fields were populated and parseable, with no dates occurring after acquisition. The datasets have different temporal coverage, and their overlapping date ranges do not necessarily establish continuous observation. We therefore restricted integration to the common study period of January 2019 through December 2023.
 
 ### Consistency
 
-We assessed consistency by examining record identifiers, address capitalization, and unnecessary whitespace. The results are documented in our [consistency report](reports/quality/consistency_report.csv).
+Our [consistency assessment](reports/quality/consistency_report.csv) examined record identifiers, address capitalization, and whitespace.
 
-No repeated or missing record identifiers were identified in the Traffic Crashes or 311 Service Requests datasets. However, the Speed Camera Violations dataset contained five missing camera identifiers and two repeated camera-date keys involving four records.
+No missing or repeated primary identifiers were identified in the crash or 311 datasets. The camera dataset contained five missing identifiers and two repeated camera-date keys involving four records.
 
-Further investigation through our [camera identifier inspection script](script/inspect_camera_keys.py) and [camera key report](reports/cleaning/camera_key_issues.csv) showed that the repeated keys contained different violation counts. Therefore, these records could not confidently be classified as identical duplicates. Possible camera identifiers were identified for the five missing values using corresponding addresses, but these matches could not be conclusively verified.
+The [camera inspection script](script/inspect_camera_keys.py) and [inspection report](reports/cleaning/camera_key_issues.csv) showed that repeated keys had different violation counts. They could not confidently be classified as identical duplicates. Possible identifiers for missing camera values were identified through addresses but were not independently verified.
 
-We also identified inconsistent address capitalization in 10,324 speed camera records and 4,169 service requests. Unnecessary address whitespace was identified in one traffic crash record and 4,060 service requests.
+Inconsistent capitalization affected 10,324 camera records and 4,169 service requests. Unnecessary whitespace affected one crash record and 4,060 service requests.
 
-### Overall Assessment and Integration Feasibility
-
-The assessment demonstrated that the three datasets contain complementary geographic and temporal attributes that make integration feasible. However, differences in address formatting, missing geographic information, temporal coverage, and record identifiers require consideration before integration.
-
-The identified formatting problems informed our [data cleaning script](script/data_cleaning.py). Subsequent [cleaning validation results](reports/cleaning/post_cleaning_report.csv) confirmed that all targeted capitalization, whitespace, and numerical formatting issues were resolved while preserving all 3,302,079 original records.
+These findings informed our [cleaning operations](script/data_cleaning.py). The [post-cleaning validation](reports/cleaning/post_cleaning_report.csv) confirmed that targeted formatting problems were resolved while preserving all 3,302,079 original records.
 
 ### Post-Integration Quality Assessment
 
-Following data integration, we conducted an independent quality assessment of all four integrated datasets using our [integration validation script](script/validate_integration.py). The assessment evaluated the same four quality dimensions applied to the original datasets.
+We evaluated all four integrated datasets using a separate [integration validation script](script/validate_integration.py).
 
-**Accuracy:** We reconciled retained record counts and aggregated measures against the integration reports. The primary 500-meter dataset contains 533,496 crashes, 195,872 camera observation records representing 9,761,362 speeding violations, and 564,225 road infrastructure requests. Injury proportions were validated using crashes with known injury status as the denominator. These checks establish computational accuracy and consistency, but do not independently verify the real-world accuracy of reported coordinates.
+**Accuracy:** Retained record counts and aggregated measures were reconciled against integration reports. The primary 500-meter dataset contains 533,496 crashes, 195,872 camera observation records representing 9,761,362 violations, and 564,225 road infrastructure requests. Injury proportions were validated using crashes with known injury status as the denominator. These checks establish computational consistency but do not independently verify source coordinate accuracy.
 
-**Completeness:** The primary dataset contains 127,358 unique grid-month observations, including 5,056 observations with records from all three sources. Approximately 86.47% of grid-month observations containing camera records also contain crash and infrastructure request records. Missing source observations were preserved rather than replaced with zeros, particularly because missing camera observations do not establish the absence of speeding.
+**Completeness:** The primary dataset contains 127,358 unique grid-month observations, including 5,056 containing all three sources. Approximately 86.47% of camera-observed grid-months also contain crash and infrastructure request observations. Missing source observations were preserved instead of automatically assigning zeros.
 
-**Timeliness:** All four integrated datasets contain observations from all 60 calendar months between January 2019 and December 2023. Records outside the study period were excluded to establish a consistent temporal scope.
+**Timeliness:** All four integrated datasets contain observations from all 60 calendar months between January 2019 and December 2023. Records outside the study period were excluded.
 
-**Consistency:** Each source was aggregated independently before performing a full outer join using shared geographic and monthly keys. Validation confirmed unique integration keys, consistent source-presence indicators, reconciled record counts, and valid injury proportions. All four integrated datasets passed the implemented validation checks with no reported errors.
+**Consistency:** Independent source aggregation followed by a full outer join prevented many-to-many record multiplication. Validation confirmed unique integration keys, consistent source-presence indicators, reconciled totals, and valid injury proportions. All four integrated datasets passed the implemented checks without reported errors.
 
-We also evaluated geographic sensitivity using 250-meter, 500-meter, and 1,000-meter grid cells, alongside address-block integration. The 500-meter grid produced the largest number of observations containing all three sources among the tested grid resolutions while maintaining finer spatial detail than the 1,000-meter alternative.
+We also evaluated address-block integration and geographic grids of 250, 500, and 1,000 meters. The selected 500-meter grid produced the largest number of observations containing all three sources among the tested grid resolutions while retaining finer spatial detail than the 1,000-meter alternative.
 
-Detailed methods and results are available in our [integration documentation](docs/integration.md), [integration quality reports](reports/integration/), [post-integration validation reports](reports/validation/), and [geographic sensitivity results](reports/sensitivity/grid_sensitivity.csv).
+Additional evidence is available in our [integration methodology](docs/integration.md), [integration reports](reports/integration/), [validation reports](reports/validation/), and [geographic sensitivity results](reports/sensitivity/grid_sensitivity.csv).
 
 ## Data cleaning:
 
@@ -202,26 +203,38 @@ All three datasets passed the validation checks, with zero remaining targeted ca
 The cleaning process improved the consistency and usability of our datasets while maintaining their original information. By preserving uncertain values and documenting unresolved issues, we avoided introducing potentially inaccurate information. The cleaned datasets serve as inputs for subsequent data integration, where geographic compatibility and differences in temporal coverage must also be considered.
 
 ## **Findings:**
-Our analysis was done with [`script/analysis.py`](script/analysis.py) and [`script/resolution_comparison.py`](script/resolution_comparison.py), and the figures were made with [`script/visualization.py`](script/visualization.py). All result tables are in [`results/tables/`](results/tables/) and all figures are in [`results/figures/`](results/figures/). We did not treat missing speed camera data as zero.
+
+Statistical analysis was performed using [analysis.py](script/analysis.py) and [resolution_comparison.py](script/resolution_comparison.py). Research visualizations were generated using [visualization.py](script/visualization.py). All numerical outputs are available in [results/tables/](results/tables/), and figures are available in [results/figures/](results/figures/). Missing speed-camera observations were not treated as zero speeding.
 
 ![Priority and severity maps](results/figures/fig1_priority_and_severity_maps.png)
 
-**Figure 1.** Map A ranks areas by crashes, injury crashes, and 311 road reports. Map B shows the share of crashes that caused injuries in areas with at least 100 crashes. The outlined squares are the top 25 areas in each map.
+**Figure 1.** Map A presents a composite ranking based on crash counts, injury crashes, and road infrastructure requests. Map B presents injury proportions among eligible cells with at least 100 crashes of known injury status. Outlined squares identify the top 25 locations in each ranking.
 
-### 311 road reports and crashes
-Areas with more 311 road reports also had more crashes (Spearman ρ = 0.67) and more injury crashes (ρ = 0.61) from 2019 to 2023 ([correlations.csv](results/tables/correlations.csv), [Figure 4](results/figures/fig4_relationships.png)). However, when we compared months within the same area, the relationship almost disappeared (ρ = 0.03). This suggests that road reports and crashes are both high in busy areas, but more reports in a month do not lead to more crashes. Road reports were also not related to crash severity. The share of crashes with injuries stayed between 14.3% and 15.6% across all levels of road reports ([severity_by_quartile.csv](results/tables/severity_by_quartile.csv)).
+### 311 Road Reports and Crashes
 
-### Speeding violations and crashes
-In the 123 areas with speed cameras, the number of violations was not related to the number of crashes (ρ = −0.04). Areas with the most violations had a slightly higher share of injury crashes than areas with the fewest (16.4% compared with 13.8%), but this difference was not statistically significant (p = 0.07). Areas with cameras had more crashes than areas without cameras (median 288 compared with 163) ([camera_vs_noncamera_cells.csv](results/tables/camera_vs_noncamera_cells.csv)). This is likely because cameras are placed on busy roads near parks and schools.
+Geographic cells with more road infrastructure requests generally recorded more crashes (Spearman ρ = 0.67) and injury crashes (ρ = 0.61) across the study period ([correlations.csv](results/tables/correlations.csv), [Figure 4](results/figures/fig4_relationships.png)). However, the association between road requests and crashes was much weaker when examining monthly deviations within the same cells (ρ = 0.03). Shared differences in traffic exposure and other geographic characteristics may help explain the stronger association between cell totals. Injury proportions ranged from approximately 14.3% to 15.6% across road-request quartiles ([severity_by_quartile.csv](results/tables/severity_by_quartile.csv)).
 
-### Trends over time
-Crashes dropped from 116,852 in 2019 to 91,512 in 2020 during COVID-19, but the share of crashes with injuries rose from 13.9% to 15.4% and stayed near 15% through 2023 ([yearly_trends.csv](results/tables/yearly_trends.csv), [Figure 3](results/figures/fig3_monthly_trends.png)). Speed camera violations more than tripled after March 2021, when Chicago started ticketing drivers going 6 to 10 mph over the limit. Because of this rule change, violation counts before and after 2021 should not be compared directly.
+### Speeding Violations and Crashes
 
-### Areas to prioritize
-When we ranked areas by crashes and road reports, 22 of the top 25 areas were downtown, where traffic is heaviest ([priority_cells_top25.csv](results/tables/priority_cells_top25.csv)). When we ranked areas by the share of crashes that caused injuries, we found 157 areas with significantly higher injury rates than the city average of 14.9%, mostly on the South and West Sides ([severity_hotspots_top25.csv](results/tables/severity_hotspots_top25.csv)). Only 3 of the top 25 high-injury areas have a speed camera. We recommend that the City use the first list for road repairs in busy areas and the second list for speed reduction efforts and new speed cameras.
+Across 123 cells with recorded camera observations, violations per observed camera month showed little association with total crashes (ρ = −0.04). The highest speeding quartile had a pooled injury share of 16.4%, compared with 13.8% in the lowest quartile. The cell-level correlation between violations per observed camera month and injury share was weak (ρ = 0.166, p = 0.067), and did not reach conventional statistical significance. This correlation does not directly test the difference between quartiles.
 
-### Effect of location size
-Our results changed depending on how we defined location ([Figure 5](results/figures/fig5_resolution_comparison.png), [resolution_comparison.csv](results/tables/resolution_comparison.csv)). The relationship between road reports and crashes was 0.40 for address blocks and 0.78 for 1000-meter grid cells. The relationship between speeding and crashes changed from negative to positive. About half of the top-priority areas stayed the same across grid sizes ([resolution_priority_agreement.csv](results/tables/resolution_priority_agreement.csv)). This means the general regions are reliable, but the exact rankings of individual areas are less certain.
+Camera-observed cells had higher median crash counts than other cells (288 compared with 163), potentially reflecting differences in camera placement and traffic exposure ([camera_vs_noncamera_cells.csv](results/tables/camera_vs_noncamera_cells.csv)).
+
+### Trends Over Time
+
+Recorded crashes declined from 116,852 in 2019 to 91,512 in 2020, coinciding with the COVID-19 pandemic. The injury share increased from 13.9% to 15.4% and remained near 15% through 2023 ([yearly_trends.csv](results/tables/yearly_trends.csv), [Figure 3](results/figures/fig3_monthly_trends.png)). Recorded speeding violations increased substantially following Chicago's March 2021 enforcement threshold change, limiting direct comparisons across that policy transition.
+
+### Areas to Prioritize
+
+The composite ranking identified 22 of its top 25 cells within the analysis's defined downtown region ([priority_cells_top25.csv](results/tables/priority_cells_top25.csv)). The severity screening identified 157 cells with elevated injury proportions after false discovery rate correction, many on the South and West Sides. Only three of the top 25 severity hotspots had recorded camera observations ([severity_hotspots_top25.csv](results/tables/severity_hotspots_top25.csv)).
+
+The rankings identify candidates for infrastructure inspection and further traffic safety assessment, including evaluation of potential speed-management interventions. They should not be interpreted as definitive funding or camera placement decisions.
+
+### Geographic Sensitivity
+
+The cell-total correlation between road requests and crashes ranged from 0.40 for address blocks to 0.78 for 1,000-meter grids. The association between recorded speeding and crashes changed direction across resolutions ([resolution_comparison.csv](results/tables/resolution_comparison.csv), [Figure 5](results/figures/fig5_resolution_comparison.png)). Priority areas showed partial geographic agreement ([resolution_priority_agreement.csv](results/tables/resolution_priority_agreement.csv)), demonstrating that individual rankings remain sensitive to spatial resolution.
+
+Overall, the findings describe associations among recorded events rather than causal relationships or exposure-adjusted traffic safety risks.
 
 ## **Future work:**
 Our biggest lesson was that the way we combined the datasets affected our results. Using the same data, the relationship between road reports and crashes ranged from 0.40 to 0.78 depending only on the size of the location units. The relationship between speeding and crashes even changed direction. If we had tested only one grid size, we could have reported a misleading result. Testing several grid sizes helped us decide which findings we could trust.
@@ -250,25 +263,61 @@ A related challenge was making data acquisition reproducible without asking the 
 Integrating the datasets introduced a different set of problems. Each source records a different kind of event and stores addresses or coordinates differently. Crash addresses have separate street components, while camera and 311 addresses require additional standardization. Missing coordinates, possible (0,0) locations, duplicates, and inconsistent dates also complicate matching. Our initial plan was to combine records by community area and month, but subsequent work explored address blocks and geographic grid cells. Aggregating each dataset before joining helps prevent duplicate rows from inflating counts, although geographic grouping still affects how patterns appear.
 
 Finally, we had to consider bias and limits on interpretation. Speed cameras cover only certain roads, residents do not report every infrastructure problem, and some crashes may go unreported. As a result, high counts can reflect monitoring and reporting patterns as well as actual safety concerns. Because we lack consistent population or traffic-exposure measures at the chosen grid level, we cannot treat the final counts as comparable risk rates or claim causation. These challenges reinforced the importance of documenting our decisions and qualifying our findings.
-## **Reproducing:** 
-1. Install [Git](https://git-scm.com/), [Git LFS](https://git-lfs.com/), and Python 3.10 or newer.
-2. Clone the repository and download the data:
+
+## **Reproducing:**
+
+The project uses frozen City of Chicago dataset snapshots stored through Git Large File Storage (Git LFS). Current online exports are not required to reproduce the original findings.
+
+### Software Requirements
+
+- Git
+- Git LFS
+- Python 3.10 or newer
+- Python packages specified in [requirements.txt](requirements.txt)
+
+### Reproduction Instructions
+
+1. Clone the repository and check out the final project release:
+
    ```bash
    git clone https://github.com/Anvith11/ABAS_IS_477.git
    cd ABAS_IS_477
+   git checkout final-project
    git lfs install
    git lfs pull
    ```
-3. Install the dependencies listed in [requirements.txt](requirements.txt):
+
+2. Install the required Python packages:
+
    ```bash
    python -m pip install -r requirements.txt
    ```
-4. Run the full workflow with [`script/run_all.py`](script/run_all.py):
+
+3. Verify the integrity of the original datasets:
+
+   ```bash
+   python script/check_integrity.py --verify
+   ```
+
+4. Execute the complete workflow, including geographic sensitivity analysis:
+
    ```bash
    python script/run_all.py --sensitivity
    ```
-   This checks the data with SHA-256 checksums, assesses quality, cleans, integrates, validates, runs the grid sensitivity analysis, analyzes the data, and creates the figures. It stops if any step fails.
-5. Results are saved to [`reports/`](reports/), [`data/`](data/), [`results/tables/`](results/tables/), and [`results/figures/`](results/figures/).
+
+The automated workflow performs integrity verification, data quality assessment, cleaning, cleaning validation, integration, post-integration validation, geographic sensitivity analysis, statistical analysis, cross-resolution comparison, and visualization.
+
+### Generated Outputs
+
+- [Integrated datasets](data/)
+- [Quality and validation reports](reports/)
+- [Statistical result tables](results/tables/)
+- [Research visualizations](results/figures/)
+
+The original datasets are preserved, while intermediate cleaned files are generated locally.
+
+Additional details are available in our [acquisition and reproducibility documentation](docs/DATA_REPRODUCIBILITY.md), [workflow documentation](docs/workflow.md), [integration methodology](docs/integration.md), and [analysis methodology](docs/analysis.md).
+
 ## **References:** 
 **Datasets**
 - City of Chicago. (2026). *Traffic Crashes – Crashes* [Data set]. Chicago Data Portal. https://data.cityofchicago.org/d/85ca-t3if (snapshot accessed November 15, 2026)
