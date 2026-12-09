@@ -381,6 +381,28 @@ The expected results are documented in the following files:
 
 Minor differences in figure rendering or numerical precision may occur across operating systems and software environments. Substantive differences in record counts, validation results, or statistical findings should be investigated before accepting a reproduction as successful.
 
+## Fresh-Clone Reproducibility Verification
+
+On December 9, 2026, the complete project workflow was successfully executed from a fresh GitHub clone using Python 3.12 on an ARM64 macOS environment.
+
+All seven original and integrated datasets were retrieved through Git LFS, and the required Python dependencies were installed in an isolated virtual environment.
+
+The complete workflow was executed using:
+
+`python script/run_all.py --sensitivity`
+
+All three original datasets passed SHA-256 integrity verification. All cleaning validation checks and all four post-integration validation assessments passed.
+
+The regenerated integrated datasets, data quality reports, validation reports, geographic sensitivity results, and principal analytical summary matched the committed outputs.
+
+The primary analytical dataset reproduced 127,358 grid-month observations, 2,409 geographic cells, 533,496 crashes, 79,093 injury crashes, 9,761,362 recorded speeding violations, and 564,225 road infrastructure requests.
+
+All statistical analysis stages completed successfully, and all five research figures were regenerated.
+
+Minor differences were observed in the binary representation of regenerated figures and in three statistical CSV files. Exact byte-level equivalence of these analytical outputs was not established.
+
+The successful fresh-clone execution demonstrates that the project's principal findings can be reproduced from the committed source datasets, documented dependencies, and automated workflow.
+
 ## Repository Organization
 
 The repository separates original and integrated datasets, executable scripts, human-readable documentation, generated quality reports, and analytical results.
