@@ -1,16 +1,30 @@
 # ABAS_IS_477
 ## IS 477 Group Semester Project
 
+## **Title:** Speed, Streets, and Safety: Integrating Crash, Speed-Camera, and 311 Data to Prioritize Traffic Safety in Chicago (2019–2023)
+## **Contributors:**
 - Brady Johnson
 - Ariston Liu
 - Sophia Kostov
 - Anvith Mulpuri
+## **Summary:**
+Traffic crashes are a major safety problem in Chicago. From 2019 to 2023, the city recorded about 16,000 crashes with injuries each year. The City has limited money for safety projects like speed cameras, traffic calming, and road repairs, so it needs to know where to focus. Our project looks at whether two kinds of data the City already collects, speed camera violations and 311 reports of road problems, can help explain where crashes happen and how serious they are.
 
+Our research question is: **Across Chicago from 2019 to 2023, how are speeding violations and resident-reported road problems related to how often crashes happen and how severe they are, and which areas should the City prioritize for traffic safety improvements?**
 
-## **Title:** Title of your project
-## **Contributors:** Bulleted list of contributors (with optional ORCIDs2).
-## **Summary:** [500-600 words] Description of your project, motivation, research question(s), and
-any findings. Ariston
+We used three datasets from the City of Chicago Data Portal: [Traffic Crashes – Crashes](data/traffic_crashes.csv), [Speed Camera Violations](data/speed_camera_violations.csv), and [311 Service Requests](data/service_requests.csv) filtered to the Department of Transportation. Each dataset records a different kind of event, so we cleaned and summarized each one separately before combining them. We matched the datasets by location and month. To define location, we tested address blocks and grid cells of 250, 500, and 1000 meters. We chose the 500-meter grid because it had the best balance between detail and overlap across the three datasets.
+
+The final [integrated dataset](data/integrated_grid-month.csv) covers 2,409 grid cells over 60 months. It includes 533,496 crashes, 9,761,362 speed camera violations, and 564,225 road problem reports. When a dataset had no record for a cell and month, we left the value blank instead of entering zero. This was especially important for speed cameras, which only exist in 123 of the 2,409 cells. A cell without a camera has unknown speeding, not zero speeding.
+
+We found four main results:
+
+1. Areas with more 311 road reports also have more crashes (Spearman ρ = 0.67). However, this is mostly because both happen more in busy areas. When we looked at the same cell from month to month, the relationship almost disappeared (ρ = 0.03). Road reports also did not predict whether crashes caused injuries.
+2. Speeding violations were not related to the number of crashes near cameras (ρ = −0.04). Cells with the most violations had a slightly higher share of injury crashes (16.4% compared with 13.8%), but this difference was not statistically significant.
+3. The areas we would prioritize depend on what we measure. Ranking by crash counts mostly points to downtown, where traffic is heaviest (22 of the top 25 cells). Ranking by the share of crashes that cause injuries points to 157 cells with significantly higher injury rates, mostly on the South and West Sides. Most of these areas have no speed cameras.
+4. Our results depend on how we define location. The relationship between road reports and crashes ranged from 0.40 to 0.78 depending on the grid size, and the relationship between speeding and crashes changed direction.
+
+Overall, crash counts mainly show where traffic is heavy, while injury rates show where crashes are most dangerous. We recommend the City use both. Our results show associations, not causes, and they are not adjusted for traffic volume or population.
+  
 ## **Data profile:**
 Our project uses three datasets from the City of Chicago Data Portal to investigate whether recorded speeding violations and resident-reported road infrastructure problems are associated with traffic crash frequency and severity. The datasets are Traffic Crashes – Crashes, Speed Camera Violations, and 311 Service Requests. We focus on records from 2019 through 2023 and use location and date as the common fields for comparison. Although the sources describe different activities, together they provide measures of reported crashes, automated speeding enforcement, and public reports of transportation infrastructure problems. The original files are stored in our GitHub repository and maintained as fixed project snapshots so other researchers can work with the same records.
 
@@ -49,10 +63,47 @@ We retained the original CSV snapshots using Git Large File Storage because the 
 dimensions used in grading: accuracy, completeness, timeliness, and consistency. Sophia
 ## **Data cleaning:** [max 1000 words] Summarize the data cleaning operations you performed and
 explain how each operation addressed specific data quality issues in your datasets. Sophia
-## **Findings:** [~500 words] Description of any findings including numeric results and at least one
-visualization (a visualization is required). Anvith and Ariston
-## **Future work:** [~500-1000 words] Brief discussion of any lessons learned and potential future
-work. Ariston
+## **Findings:**
+Our analysis was done with [`script/analysis.py`](script/analysis.py) and [`script/resolution_comparison.py`](script/resolution_comparison.py), and the figures were made with [`script/visualization.py`](script/visualization.py). All result tables are in [`results/tables/`](results/tables/) and all figures are in [`results/figures/`](results/figures/). We did not treat missing speed camera data as zero.
+
+![Priority and severity maps](results/figures/fig1_priority_and_severity_maps.png)
+
+**Figure 1.** Map A ranks areas by crashes, injury crashes, and 311 road reports. Map B shows the share of crashes that caused injuries in areas with at least 100 crashes. The outlined squares are the top 25 areas in each map.
+
+### 311 road reports and crashes
+Areas with more 311 road reports also had more crashes (Spearman ρ = 0.67) and more injury crashes (ρ = 0.61) from 2019 to 2023 ([correlations.csv](results/tables/correlations.csv), [Figure 4](results/figures/fig4_relationships.png)). However, when we compared months within the same area, the relationship almost disappeared (ρ = 0.03). This suggests that road reports and crashes are both high in busy areas, but more reports in a month do not lead to more crashes. Road reports were also not related to crash severity. The share of crashes with injuries stayed between 14.3% and 15.6% across all levels of road reports ([severity_by_quartile.csv](results/tables/severity_by_quartile.csv)).
+
+### Speeding violations and crashes
+In the 123 areas with speed cameras, the number of violations was not related to the number of crashes (ρ = −0.04). Areas with the most violations had a slightly higher share of injury crashes than areas with the fewest (16.4% compared with 13.8%), but this difference was not statistically significant (p = 0.07). Areas with cameras had more crashes than areas without cameras (median 288 compared with 163) ([camera_vs_noncamera_cells.csv](results/tables/camera_vs_noncamera_cells.csv)). This is likely because cameras are placed on busy roads near parks and schools.
+
+### Trends over time
+Crashes dropped from 116,852 in 2019 to 91,512 in 2020 during COVID-19, but the share of crashes with injuries rose from 13.9% to 15.4% and stayed near 15% through 2023 ([yearly_trends.csv](results/tables/yearly_trends.csv), [Figure 3](results/figures/fig3_monthly_trends.png)). Speed camera violations more than tripled after March 2021, when Chicago started ticketing drivers going 6 to 10 mph over the limit. Because of this rule change, violation counts before and after 2021 should not be compared directly.
+
+### Areas to prioritize
+When we ranked areas by crashes and road reports, 22 of the top 25 areas were downtown, where traffic is heaviest ([priority_cells_top25.csv](results/tables/priority_cells_top25.csv)). When we ranked areas by the share of crashes that caused injuries, we found 157 areas with significantly higher injury rates than the city average of 14.9%, mostly on the South and West Sides ([severity_hotspots_top25.csv](results/tables/severity_hotspots_top25.csv)). Only 3 of the top 25 high-injury areas have a speed camera. We recommend that the City use the first list for road repairs in busy areas and the second list for speed reduction efforts and new speed cameras.
+
+### Effect of location size
+Our results changed depending on how we defined location ([Figure 5](results/figures/fig5_resolution_comparison.png), [resolution_comparison.csv](results/tables/resolution_comparison.csv)). The relationship between road reports and crashes was 0.40 for address blocks and 0.78 for 1000-meter grid cells. The relationship between speeding and crashes changed from negative to positive. About half of the top-priority areas stayed the same across grid sizes ([resolution_priority_agreement.csv](results/tables/resolution_priority_agreement.csv)). This means the general regions are reliable, but the exact rankings of individual areas are less certain.
+
+## **Future work:**
+Our biggest lesson was that the way we combined the datasets affected our results. Using the same data, the relationship between road reports and crashes ranged from 0.40 to 0.78 depending only on the size of the location units. The relationship between speeding and crashes even changed direction. If we had tested only one grid size, we could have reported a misleading result. Testing several grid sizes helped us decide which findings we could trust.
+
+We also learned how important it is to handle missing data carefully. It would have been easy to fill blank values with zeros, especially for speed cameras. However, cameras only cover about 5% of our grid cells, so filling blanks with zeros would have treated most of the city as having no speeding. Leaving those values blank made our results more accurate and showed that most high-injury areas do not have speed cameras.
+
+Another lesson was that crash counts mostly show where traffic is heaviest. Our first ranking was almost entirely downtown. When we also looked at the share of crashes that caused injuries, the focus moved to the South and West Sides. This showed us that using only crash counts could lead the City to overlook neighborhoods where crashes are more dangerous.
+
+Finally, our project plan changed several times. We removed the congestion dataset, planned to use population by community area, and later switched to grid cells. Recording these changes in our [project plan](ProjectPlan.md), [status report](StatusReport.md), and [integration notes](docs/integration.md) helped us explain our final decisions.
+
+1. **Adjust for traffic and population.** Our biggest limitation is that we could not adjust for traffic volume or population in each grid cell. Future work could add traffic count data and census population data so that crash rates can be compared fairly between busy and quiet areas.
+2. **Use community areas.** Matching each grid cell to one of Chicago's 77 community areas would make our results easier for the City to use. It would also let us calculate rates per 10,000 residents as we originally planned.
+3. **Measure severity in more detail.** We only measured whether a crash caused any injury. Future work could separate fatal and serious injuries and look at crashes involving pedestrians and cyclists.
+4. **Study the effect of speed cameras.** The March 2021 ticketing change could be used to compare areas with and without cameras before and after the change. This could help show whether speed cameras reduce serious crashes.
+5. **Improve the 311 data.** 311 reports depend on whether residents choose to report problems. Future work could analyze each request type separately and compare 311 reports with the City's road inspection records.
+6. **Use stronger statistical models.** Regression models designed for count data could account for differences between locations and months better than correlations.
+7. **Match events to streets.** Grid cells can split streets or combine different streets. Matching crashes, cameras, and reports to specific road segments could give more precise results.
+8. **Update the analysis.** Our workflow uses fixed data snapshots so it can be reproduced. A future version could download new data each year to see whether the priority areas change.
+
+
 ## **Challenges:**
 One of our biggest challenges was acquiring and storing very large datasets. The original 311 Service Requests source contained approximately 14 million rows, many unrelated to transportation safety. We manually filtered it on the Chicago Data Portal to include requests assigned to CDOT – Department of Transportation, such as pothole and road repair reports. Even after filtering, the file was substantial. Traffic Crashes and Speed Camera Violations were also large enough to complicate uploading and sharing. We solved the repository storage problem by using Git Large File Storage (LFS), which lets our team keep the original CSV files under version control without relying on ordinary Git uploads for files over its size limits.
 
@@ -62,7 +113,23 @@ Integrating the datasets introduced a different set of problems. Each source rec
 
 Finally, we had to consider bias and limits on interpretation. Speed cameras cover only certain roads, residents do not report every infrastructure problem, and some crashes may go unreported. As a result, high counts can reflect monitoring and reporting patterns as well as actual safety concerns. Because we lack consistent population or traffic-exposure measures at the chosen grid level, we cannot treat the final counts as comparable risk rates or claim causation. These challenges reinforced the importance of documenting our decisions and qualifying our findings.
 ## **Reproducing:** Sequence of steps required for someone else to reproduce your results.  Ariston
-## **References:** Formatted citations for any papers, datasets, or software used in your project. Ariston 
+## **References:** 
+**Datasets**
+- City of Chicago. (2026). *Traffic Crashes – Crashes* [Data set]. Chicago Data Portal. https://data.cityofchicago.org/d/85ca-t3if (snapshot accessed November 15, 2026)
+- City of Chicago. (2026). *Speed Camera Violations* [Data set]. Chicago Data Portal. https://data.cityofchicago.org/d/hhkd-xvj4 (snapshot accessed November 15, 2026)
+- City of Chicago. (2026). *311 Service Requests* [Data set; filtered to CDOT – Department of Transportation]. Chicago Data Portal. https://data.cityofchicago.org/d/v6vf-nfxy (snapshot accessed November 15, 2026)
+- Chicago Department of Transportation. (n.d.). *Children's Safety Zone Program & Automated Speed Enforcement*. City of Chicago. https://www.chicago.gov/city/en/depts/cdot/supp_info/children_s_safetyzoneporgramautomaticspeedenforcement.html
+
+
+**Software**
+- Python Software Foundation. *Python* (Version 3.10+) [Computer software]. https://www.python.org/
+- McKinney, W. (2010). Data structures for statistical computing in Python. *Proceedings of the 9th Python in Science Conference*, 56–61. https://doi.org/10.25080/Majora-92bf1922-00a
+- Harris, C. R., et al. (2020). Array programming with NumPy. *Nature, 585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2
+- Virtanen, P., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods, 17*, 261–272. https://doi.org/10.1038/s41592-019-0686-2
+- Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
+- Reitz, K., et al. *Requests* (Version 2.32.3) [Computer software]. https://requests.readthedocs.io/
+- GitHub. *Git Large File Storage* [Computer software]. https://git-lfs.com/
+
 
 ## Repository navigation
 
