@@ -118,8 +118,70 @@ The identified formatting problems informed our [data cleaning script](script/da
 
 A post-integration quality assessment is still required to evaluate the accuracy, completeness, timeliness, and consistency of the combined dataset and determine whether the integration was successful.
 
-## **Data cleaning:** [max 1000 words] Summarize the data cleaning operations you performed and
-explain how each operation addressed specific data quality issues in your datasets. Sophia
+## Data cleaning:
+
+Following our pre-integration data quality assessment, we implemented several data cleaning operations to improve the consistency and usability of our three datasets. Our cleaning process focused on addressing the specific issues identified during the quality assessment while preserving as much original information as possible. We performed all cleaning operations programmatically using Python to ensure that our methods were transparent and reproducible.
+
+Our [data cleaning script](script/data_cleaning.py) reads the original datasets from the `data/` directory and generates cleaned versions in a separate `cleaned_data/` directory. This approach preserves the original datasets and their SHA-256 checksums while allowing the cleaned datasets to be regenerated independently.
+
+### Standardization of Capitalization
+
+The consistency assessment identified differences in capitalization across street address fields. These differences could interfere with comparisons and integration because addresses representing the same location might be treated as different strings.
+
+To address this issue, we converted the relevant address fields to uppercase across all three datasets. These fields included `STREET_NAME` in the Traffic Crashes dataset, `ADDRESS` in the Speed Camera Violations dataset, and `STREET_ADDRESS` in the 311 Service Requests dataset.
+
+This operation corrected 10,324 records in the Speed Camera Violations dataset and 4,169 records in the 311 Service Requests dataset, resulting in 14,493 capitalization corrections. The Traffic Crashes dataset did not require capitalization corrections.
+
+### Removal of Unnecessary Whitespace
+
+The consistency assessment also identified unnecessary whitespace within address fields. Leading spaces, trailing spaces, and repeated spaces between words can prevent otherwise equivalent addresses from matching correctly.
+
+We standardized whitespace by removing unnecessary spaces and ensuring that words were separated by a single space. This operation corrected one record in the Traffic Crashes dataset and 4,060 records in the 311 Service Requests dataset, resulting in 4,061 whitespace corrections.
+
+These two address standardization operations improved syntactic consistency and prepared the datasets for integration. However, they did not resolve every possible difference in address representation, such as street abbreviations or alternate descriptions of the same location.
+
+### Numerical Formatting
+
+During the accuracy assessment, we identified 38 values in the `VIOLATIONS` column of the Speed Camera Violations dataset that failed our numerical validity check.
+
+Further investigation revealed that these values contained commas as thousands separators. For example, a value recorded as `1,114` could not be directly interpreted as a number by our initial Python validation method.
+
+We used a regular expression to identify properly formatted thousands separators and removed the commas from those values. This converted values such as `1,114` to `1114` without changing their numerical meaning.
+
+All 38 formatting issues were successfully corrected. This operation improved the usability of the violation counts for numerical calculations and aggregation.
+
+### Handling Missing Values and Repeated Records
+
+We evaluated missing values based on their context rather than automatically removing records containing incomplete information.
+
+For example, the Traffic Crashes dataset contained 2,391 missing total injury counts. We preserved these missing values because replacing them with zero would incorrectly imply that no injuries occurred. Similarly, the 311 Service Requests dataset contained 45,829 missing closure dates, which may represent requests that had not yet been closed.
+
+Records with missing geographic coordinates or street addresses were also preserved. Although these records may not be suitable for certain geographic joins, they could remain useful for other analyses.
+
+We conducted an additional investigation of missing camera identifiers and repeated camera-date combinations using our [camera key inspection script](script/inspect_camera_keys.py). The [investigation results](docs/camera_key_issues.csv) identified five missing camera identifiers and two repeated camera-date keys involving four records.
+
+Although possible camera identifiers were identified through matching addresses, we did not assign them because the matches could not be independently confirmed. The repeated camera-date records were also retained because their violation counts differed, meaning they could not confidently be classified as identical duplicates.
+
+These decisions minimized unnecessary information loss and avoided introducing unsupported assumptions into the datasets.
+
+### Cleaning Results and Validation
+
+After completing the cleaning operations, we used a separate [validation script](script/validate_cleaning.py) to verify that the identified formatting issues had been resolved and that the original record counts were preserved.
+
+| Cleaning Operation | Traffic Crashes | Speed Camera Violations | 311 Service Requests |
+|---|---:|---:|---:|
+| Capitalization corrections | 0 | 10,324 | 4,169 |
+| Whitespace corrections | 1 | 0 | 4,060 |
+| Numerical formatting corrections | 0 | 38 | 0 |
+| Records removed | 0 | 0 | 0 |
+| Records retained | 1,113,658 | 504,853 | 1,683,568 |
+
+The complete results are available in our [cleaning report](docs/cleaning_report.csv) and [post-cleaning validation report](docs/post_cleaning_report.csv).
+
+All three datasets passed the validation checks, with zero remaining targeted capitalization issues, whitespace issues, or invalid violation count formatting. Across the three datasets, all 3,302,079 original records were retained.
+
+The cleaning process improved the consistency and usability of our datasets while maintaining their original information. By preserving uncertain values and documenting unresolved issues, we avoided introducing potentially inaccurate information. The cleaned datasets serve as inputs for subsequent data integration, where geographic compatibility and differences in temporal coverage must also be considered.
+
 ## **Findings:**
 Our analysis was done with [`script/analysis.py`](script/analysis.py) and [`script/resolution_comparison.py`](script/resolution_comparison.py), and the figures were made with [`script/visualization.py`](script/visualization.py). All result tables are in [`results/tables/`](results/tables/) and all figures are in [`results/figures/`](results/figures/). We did not treat missing speed camera data as zero.
 
