@@ -328,6 +328,7 @@ The statistical analysis generates the following files in [results/tables/](../r
 | [severity_hotspots_top25.csv](../results/tables/severity_hotspots_top25.csv) | Highest-ranked injury-severity hotspots |
 | [resolution_comparison.csv](../results/tables/resolution_comparison.csv) | Statistical relationships across spatial resolutions |
 | [resolution_priority_agreement.csv](../results/tables/resolution_priority_agreement.csv) | Geographic agreement between priority areas across resolutions |
+| [priority_cells_all.csv](../results/tables/priority_cells_all.csv) | Complete geographic priority ranking across all analytical cells |
 
 ### Research Visualizations
 
