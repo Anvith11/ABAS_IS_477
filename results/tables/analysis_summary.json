@@ -1,0 +1,29 @@
+{
+  "input": "data/integrated_grid-month.csv",
+  "cell_months": 127358,
+  "cells": 2409,
+  "camera_cells": 123,
+  "all_three_cell_months": 5056,
+  "total_crashes": 533496,
+  "total_injury_crashes": 79093,
+  "pooled_injury_share": 0.1486135067999985,
+  "total_violations": 9761362,
+  "total_road_requests": 564225,
+  "top5pct_cells": 120,
+  "top5pct_share_of_injury_crashes": 0.20618765251033594,
+  "top25_cells_share_of_crashes": 0.061085743848126324,
+  "top25_cells_share_of_injury_crashes": 0.05576978999405763,
+  "top25_focus_counts": {
+    "infrastructure repair/inspection; assess speeding (no camera data)": 23,
+    "infrastructure repair/inspection": 2
+  },
+  "priority_weights": {
+    "injury_crashes": 0.5,
+    "crashes": 0.3,
+    "road_requests": 0.2
+  },
+  "severity_cells_tested": 1566,
+  "severity_cells_significant_fdr05": 157,
+  "severity_top25_overlap_with_priority_top25": 0,
+  "priority_top25_downtown_cells": 22
+}

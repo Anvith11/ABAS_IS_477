@@ -1,0 +1,3 @@
+compared_with,flagged_cells_500m,flagged_cells_other,area_overlap,definition
+grid 250 m,241,964,0.45643153526970953,share of the flagged area (top 10% of 500 m area) flagged at both resolutions
+grid 1000 m,241,60,0.5186721991701245,share of the flagged area (top 10% of 500 m area) flagged at both resolutions

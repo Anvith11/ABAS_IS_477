@@ -1,0 +1,18 @@
+analysis,x,y,n,spearman_rho,p_value
+"cell-month, both observed",road_requests,crashes,96699,0.20115524208828414,0.0
+"cell-month, both observed",road_requests,injury_crashes,96633,0.10155929092511053,7.112413432362768e-220
+"cell-month, both observed",road_requests,injury_share,96633,0.04230469524114445,1.561677374953024e-39
+"cell-month, camera observed",violations,crashes,5488,-0.06307542601662423,2.9211829986837725e-06
+"cell-month, camera observed",violations,injury_crashes,5488,-0.0031172086688163758,0.8174126844805919
+"cell-month, camera observed",violations,injury_share,5488,0.018882272669671057,0.16192565315136298
+"cell-month, camera observed",violations,road_requests,5329,-0.0387382364642084,0.004679747837647193
+cell 2019-2023 totals,road_requests,crashes,2316,0.6683783114980241,9.39940610743021e-300
+cell 2019-2023 totals,road_requests,injury_crashes,2316,0.6053854201380311,1.1612638124687152e-231
+cell 2019-2023 totals,road_requests,injury_share,2316,0.01423892061087558,0.49340038283588417
+camera cells 2019-2023,violations_per_camera_month,crashes,123,-0.03992022404966804,0.661102874280451
+camera cells 2019-2023,violations_per_camera_month,injury_crashes,123,0.026577741321359167,0.7704370048369698
+camera cells 2019-2023,violations_per_camera_month,injury_share,123,0.1655372778911199,0.06728022716809819
+within-cell monthly deviations,road_requests,crashes,96699,0.027366400470608784,1.717471657545419e-17
+within-cell monthly deviations,road_requests,injury_crashes,96633,0.01581999064617561,8.742286474026726e-07
+"within-cell monthly deviations, camera observed",violations,crashes,5488,0.023143837547126043,0.0864628997434035
+"within-cell monthly deviations, camera observed",violations,injury_crashes,5488,0.016067059131236357,0.23401885124626975
