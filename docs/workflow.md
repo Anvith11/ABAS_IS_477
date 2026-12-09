@@ -11,8 +11,11 @@ flowchart TD
  E --> F[Aggregate each source by location and month]
  F --> G[Full outer join]
  G --> H[Independent integration validation]
- H --> I[Analysis and visualization]
  H --> J[Optional grid sensitivity comparison]
+ H --> I[Analysis: analysis.py]
+ J --> K[resolution_comparison.py]
+ I --> K
+ K --> L[Figures: visualization.py]
 ```
 
 | Stage | Script | Output |
@@ -24,8 +27,9 @@ flowchart TD
 | Integration | `data_integration.py` and `--grain grid-month` | Two integrated CSVs and quality JSONs |
 | Post-integration | `validate_integration.py` | validation JSONs |
 | Sensitivity | `sensitivity_analysis.py` | Alternative grid outputs and comparison CSV |
-| Analysis | Pending team script | Findings and figures |
+| Analysis | `analysis.py`, `resolution_comparison.py` | Tables in `results/tables/` ([methods](analysis.md)) |
+| Visualization | `visualization.py` | Figures in `results/figures/` |
 
-From repository root, install Git LFS, run `git lfs pull`, then `python -m pip install -r requirements.txt` and `python script/run_all.py`. Add `--sensitivity` for alternative grid sizes. The runner stops on failed stages and currently ends at integration validation; analysis must be connected once its entry point is available. Do not overwrite frozen inputs with live exports. Missing camera observations are not zero violations.
+From repository root, install Git LFS, run `git lfs pull`, then `python -m pip install -r requirements.txt` and `python script/run_all.py`. Add `--sensitivity` for alternative grid sizes. The runner stops on failed stages and ends with analysis and figure generation. Do not overwrite frozen inputs with live exports. Missing camera observations are not zero violations.
 
 Generated evidence is organized under [reports](../reports/): quality, cleaning, integration, validation and sensitivity.
